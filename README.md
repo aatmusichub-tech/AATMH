@@ -14,6 +14,7 @@ To preview locally: `python tools/build.py`, then open `site/index.html` in a br
 ## Forms
 - **Mailing list** forms post to MailerLite "Website form" (General group, double opt-in). The "I am a…" answer goes to the subscriber field `type`.
 - **Volunteer** form (Community page) posts to MailerLite "Volunteer for community projects" (Community volunteers group), filling `how_i_can_help` and `availability`.
+- **Melody & Mindfulness** form (Melody & Mindfulness page) posts to MailerLite "Melody & Mindfulness website signup" (Melody & Mindfulness group, double opt-in). Area goes to `city`; the interest tick boxes are joined into `mm_interest`.
 - **Enquiry** form (Contact page) opens the visitor's email app addressed to hello@allaboutthemusichub.org. If they tick "Keep me updated", they are also subscribed through MailerLite "Message" (Students, Teachers and General groups, double opt-in).
 - If test signups don't arrive, check that both forms are switched on in MailerLite under Forms > Embedded forms.
 

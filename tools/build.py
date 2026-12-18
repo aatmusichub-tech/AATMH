@@ -10,7 +10,7 @@ SOCIAL = [('Instagram', 'https://www.instagram.com/all.about.themusic/'),
           ('Facebook', 'https://www.facebook.com/share/14E6sHYgK5q/'),
           ('WhatsApp channel', 'https://whatsapp.com/channel/0029VbAQcsL5K3zdomLcnS1w'),
           ('TikTok', 'https://www.tiktok.com/@allaboutthemusichub')]
-NAV = [('index.html', 'Home'), ('whats-on.html', "What's on"), ('services.html', 'Services'),
+NAV = [('index.html', 'Home'), ('whats-on.html', "What's on"), ('services.html', 'Services'), ('melody-and-mindfulness.html', 'Melody & Mindfulness'),
        ('community.html', 'Community'), ('about.html', 'About'), ('contact.html', 'Contact')]
 ROLES = ['Student / learner', 'Parent or carer', 'Music tutor / teacher', 'Music practitioner',
          'School or organisation', 'Community group', 'Supporter / volunteer', 'Other']
@@ -172,6 +172,9 @@ whats = f'''<section><style>.ev{{display:grid;gap:0}}.ev article{{display:grid;g
 <div data-zeffy-embed-fallback style="display:none;"><div style="position:relative;overflow:hidden;height:450px;width:100%;padding-top:450px;"><iframe title="Ticket form powered by Zeffy" style="position:absolute;border:0;top:0;left:0;bottom:0;right:0;width:100%;height:100%" data-zeffy-embed-src="https://www.zeffy.com/embed/ticketing/annual-gala-10195" allowpaymentrequest allowtransparency="true"></iframe></div></div>
 <script src="https://www.zeffy.com/embed/v2/zeffy-embed.js" onerror="document.querySelectorAll('[data-zeffy-embed-fallback]').forEach(function(el){{el.style.display='block';el.querySelectorAll('iframe[data-zeffy-embed-src]').forEach(function(f){{f.src=f.getAttribute('data-zeffy-embed-src');}});}});"></script>
 <p class="note" style="margin-top:12px">Form not loading? <a href="https://www.zeffy.com/embed/ticketing/annual-gala-10195">Open the booking page</a>.</p></div>
+<article class="card" style="margin-top:28px;display:grid;gap:8px 24px;grid-template-columns:150px minmax(0,1fr);align-items:start"><time style="font:800 20px Montserrat,sans-serif;color:var(--redk)">Sun 25 Apr 2027</time>
+<div><h3 style="margin-bottom:4px">Melody &amp; Mindfulness: bansuri and mindfulness with Jason Kalidas</h3><p style="color:var(--soft);font-weight:700;margin-bottom:8px">Wellbeing space, OMNOM Birmingham · time and low-cost tickets to be confirmed</p>
+<p>Live flute music followed by a guided mindfulness session. Join in, or simply come to listen.</p><a href="melody-and-mindfulness.html">About Melody &amp; Mindfulness</a></div></article>
 <div class="next"><div><h3>More dates for 2027 on the way</h3><p>Mailing list subscribers and our WhatsApp channel hear about concerts first.</p></div>
 <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="#signup">Get event news</a><a class="btn ghost" href="{SOCIAL[2][1]}">WhatsApp channel</a></div></div>
 <h2 style="margin-top:64px">Recent events</h2><div class="ev">{''.join(f'<article><time>{d}</time><div><h3>{t}</h3><div class="where">{w}</div><p>{x}</p></div></article>' for d, t, w, x in past)}</div>
@@ -228,7 +231,7 @@ community = f'''<section id="baskets"><style>.cm{{display:grid;gap:36px;grid-tem
 <script async src="https://www.tiktok.com/embed.js"></script></section>
 
 <section class="band"><div class="wrap grid">
-<div class="card"><h3>Melody &amp; Mindfulness</h3><p>A series of evenings combining bhajans and guided meditation. The first was held at OMNOM Birmingham in April 2026.</p><a href="whats-on.html">See what's on</a></div>
+<div class="card"><h3>Melody &amp; Mindfulness</h3><p>Live music, yoga, breathing and mindfulness in one relaxed session, now running regularly in Birmingham and expanding into Sandwell.</p><a href="melody-and-mindfulness.html">Find out more</a></div>
 <div class="card"><h3>Volunteer with us</h3><p>Help at concerts, workshops and community projects like the Christmas Baskets Appeal.</p><a href="#volunteer">Sign up to volunteer</a></div>
 <div class="card"><h3>Support the Hub</h3><p>We're a community interest company. Donations help us keep music accessible to everyone.</p><a href="{DONATE}">Make a donation</a></div>
 </div></section>
@@ -266,6 +269,70 @@ about = f'''<section><style>.ab{{display:grid;gap:40px;grid-template-columns:rep
 {signup()}'''
 write('about.html', 'About', "About page for a community music hub with its story and values, what makes it different and a row of team member names, plus a signup. Similar to a charity or community interest company about page.",
       about, hero=('About the Hub', 'Built to connect, inspire and empower through music.'))
+
+# ---------------- Melody & Mindfulness ----------------
+MM_FORM = '207194700914886140'
+mm_who = [
+    ('Come along', 'Relax, wind down and enjoy live music. Join in the yoga, breathing and mindfulness, or simply sit back and listen. Stay for a cup of tea and a chat afterwards.'),
+    ('Artists', 'Perform to a warm, attentive audience, promote your music and services, and build connections with other artists and the community.'),
+    ('Wellbeing practitioners', 'Yoga instructors, breathwork and mindfulness practitioners: lead a session, share your practice and reach new people.'),
+    ('Volunteers', 'Help us welcome people, set up and run sessions, and organise group activities, the same community spirit behind our Christmas Baskets Appeal.'),
+]
+mm_aims = [
+    ('Reduce isolation', 'Regular, friendly sessions where people can meet, make new friends and feel part of something.'),
+    ('Support wellbeing', 'Music, gentle movement, breathing and mindfulness that help people relax, unwind and look after their mental health.'),
+    ('Build community cohesion', 'Bringing together people of different backgrounds, ages and neighbourhoods across Birmingham and Sandwell.'),
+    ('Champion new talent', 'A platform for emerging artists and wellbeing practitioners to perform, promote their work and grow.'),
+    ('Collaborate locally', 'Working with venues, practitioners, community groups and volunteers to create something none of us could do alone.'),
+    ('Give back together', 'Growing a group that goes on to walks, outings and charity events, helping others through music and wellness.'),
+]
+mm_interests = ['Coming to sessions', 'Performing as an artist', 'Leading yoga, breathwork or mindfulness', 'Volunteering', 'Partnering with us or hosting a session']
+mm = f'''<section><style>.mmnext{{display:grid;grid-template-columns:200px minmax(0,1fr);background:var(--deep);color:#f4f0f0;border-radius:24px;overflow:hidden}}
+.mmnext .date{{background:#c8282e;color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:28px;text-align:center;font-family:Montserrat,sans-serif}}
+.mmnext .date b{{font-size:64px;line-height:1}}.mmnext .date span{{font-weight:800;font-size:20px}}.mmnext .body{{padding:36px}}.mmnext h2{{color:#fff}}.mmnext p{{color:#ddd6d6}}
+.mmnext .kicker{{color:#ff8a8a;font-weight:800;font-family:Montserrat,sans-serif;margin-bottom:8px}}.mmnext dl{{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 18px;margin:20px 0}}
+.mmnext dt{{font-weight:700;color:#fff}}.mmnext dd{{margin:0;color:#ddd6d6}}.mmnext .btn{{color:#fff}}
+@media(max-width:700px){{.mmnext{{grid-template-columns:1fr}}.mmnext .date{{flex-direction:row;gap:14px;padding:18px}}.mmnext .date b{{font-size:44px}}.mmnext .body{{padding:24px}}}}
+.intro{{display:grid;gap:40px;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));margin-top:64px;align-items:start}}</style>
+<div class="wrap"><h2>Next session</h2>
+<article class="mmnext"><div class="date"><b>25</b><span>April 2027</span></div><div class="body">
+<div class="kicker">Sunday · OMNOM Birmingham wellbeing space</div><h2>Bansuri and mindfulness with Jason Kalidas</h2>
+<p>Jason Kalidas, the bansuri (bamboo flute) player from our Symphony of Colours concert, leads this session. He opens with live flute music, then closes with a guided mindfulness session. Jason is an experienced musician and mindfulness practitioner.</p>
+<dl><dt>When</dt><dd>Sunday 25 April 2027, time to be confirmed</dd><dt>Where</dt><dd>The wellbeing space at OMNOM Birmingham, 2 Fleet St, Birmingham B3 1JH</dd><dt>Tickets</dt><dd>Low-cost tickets, price to be confirmed</dd></dl>
+<a class="btn" href="#mm-signup">Get session updates</a></div></article>
+
+<div class="intro"><div><h2>Music and mindfulness, together</h2>
+<p class="lead">Melody &amp; Mindfulness brings live music, yoga, breathing techniques and mindfulness together in one relaxed, welcoming session.</p>
+<p>Our pilot session at OMNOM Birmingham in April 2026 was really well received, so we're making it a regular part of community life. We're planning sessions at least twice a month in Birmingham, and expanding into Sandwell, with dates and venues to be confirmed.</p>
+<p>Tickets are kept low-cost so that everyone can take part.</p></div>
+<div><h3>How a session works</h3><div class="steps">
+<div><b>Part 1</b><span><strong>Music.</strong> A live performance from local and emerging artists.</span></div>
+<div><b>Part 2</b><span><strong>Mindfulness.</strong> Yoga, breathing techniques and guided mindfulness led by experienced practitioners. Join in, or simply sit back and listen.</span></div>
+<div><b>After</b><span><strong>Tea and a chat.</strong> Time to meet people, make new friends and connect.</span></div></div></div></div></div></section>
+
+<section class="band"><div class="wrap"><h2>Who it's for</h2><p class="lead">Everyone is welcome, whether you want to unwind, perform, share your practice or help out.</p>
+<div class="grid">{''.join(f'<div class="card"><h3>{t}</h3><p>{d}</p></div>' for t, d in mm_who)}</div></div></section>
+
+<section><style>.aims{{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}}.aims div{{border-left:5px solid var(--red);padding:6px 0 6px 18px}}.aims h3{{margin-bottom:6px}}.aims p{{margin:0;color:var(--soft)}}</style>
+<div class="wrap"><h2>More than a session</h2>
+<p class="lead">We want Melody &amp; Mindfulness to grow into a community. Regulars will be able to join outings, walks, group activities and charity events, and volunteers can help shape what happens next.</p>
+<div class="aims" style="margin-top:32px">{''.join(f'<div><h3>{t}</h3><p>{d}</p></div>' for t, d in mm_aims)}</div></div></section>
+
+<section class="deep" id="mm-signup"><style>.su{{display:grid;gap:36px;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));align-items:start}}#mm-signup{{scroll-margin-top:80px}}
+.su .msg{{background:#3a3535;color:#fff}}.ints{{display:grid;gap:8px}}.ints label{{display:flex;gap:12px;align-items:center;font-weight:400;margin:0;min-height:36px}}.ints input{{width:22px;min-height:22px;height:22px;flex:none;accent-color:#c8282e}}
+fieldset{{border:0;padding:0;margin:0}}legend{{font-weight:700;font-size:15px;margin-bottom:8px}}</style>
+<div class="wrap su"><div><h2>Stay in touch</h2><p>Get Melody &amp; Mindfulness session dates, venues and ticket news by email. Tell us how you'd like to be involved, whether that's coming along, performing, leading a session or volunteering.</p>
+<p class="note" style="color:#bdb6b6">We'll send you an email to confirm. You can unsubscribe at any time. See our <a href="privacy.html">privacy policy</a>.</p></div>
+<form class="signup" data-ml="{MM_FORM}" data-combine="fields[mm_interest]" data-done="Thank you! Please click the link in the email we've just sent to confirm, and we'll keep you posted about Melody &amp; Mindfulness." novalidate><div class="fields">
+<div><label for="m-name">First name</label><input id="m-name" name="fields[name]" autocomplete="given-name" required></div>
+<div><label for="m-email">Email</label><input id="m-email" name="fields[email]" type="email" autocomplete="email" required></div>
+<div class="full"><label for="m-area">Where are you based?</label><select id="m-area" name="fields[city]"><option>Birmingham</option><option>Sandwell</option><option>Elsewhere in the West Midlands</option><option>Somewhere else</option></select></div>
+<fieldset class="full"><legend>I'm interested in (tick any)</legend><div class="ints">{''.join(f'<label><input type="checkbox" id="m-i{i}" value="{x}">{x}</label>' for i, x in enumerate(mm_interests))}</div></fieldset>
+<input type="hidden" name="fields[mm_interest]"><input type="hidden" name="ml-submit" value="1"><input type="hidden" name="anticsrf" value="true">
+<div class="full"><button class="btn" type="submit">Keep me updated</button></div></div>
+<p class="msg" role="status"></p></form></div></section>'''
+write('melody-and-mindfulness.html', 'Melody & Mindfulness', 'Project page for a community music and wellbeing series that pairs live music with yoga, breathing and mindfulness, with the next session, how sessions work, who they are for, the project aims and an email signup with interest tick boxes. Similar to a community wellbeing programme page.',
+      mm, hero=('Melody &amp; Mindfulness', 'Live music, yoga, breathing and mindfulness in one relaxed session. Come to join in, or simply come to listen.'))
 
 # ---------------- Contact ----------------
 topics = ['Tickets', 'Lessons', 'Workshops or groups', 'Booking a performance', 'Schools and organisations', 'Volunteering', 'Christmas Baskets Appeal', 'Something else']
@@ -342,7 +409,7 @@ for slug in ['an-evening-of-indian-classical-music', 'an-evening-of-qawwali-with
              'golden-moments-english-culture-event', 'golden-moments-indian-culture-event', 'melody-and-mindfulness',
              'podcast-ustad-sukhvinder-singh-pinky', 'symphony-of-colours', 'the-soul-of-music-rhythm-and-beat',
              'tribute-concert-lata-mangeshkar-leicester', 'tribute-concert-lata-mangeshkar']:
-    OLD['events-item/' + slug] = 'whats-on.html'
+    OLD['events-item/' + slug] = 'melody-and-mindfulness.html' if slug == 'melody-and-mindfulness' else 'whats-on.html'
 for old, new in OLD.items():
     d = OUT / old
     d.mkdir(parents=True, exist_ok=True)

@@ -20,6 +20,11 @@
     f.method = 'post'; f.target = 'ml-sink';
     f.addEventListener('submit', e => {
       if (!f.checkValidity()) { e.preventDefault(); f.reportValidity(); return; }
+      // Tick boxes with no name are joined into one hidden field, e.g. data-combine="fields[mm_interest]"
+      if (f.dataset.combine) {
+        const h = f.querySelector(`input[type=hidden][name="${f.dataset.combine}"]`);
+        if (h) h.value = [...f.querySelectorAll('input[type=checkbox]:checked')].map(c => c.value).join(', ');
+      }
       if (!live) {
         e.preventDefault();
         msg.textContent = 'Preview only: this form connects to MailerLite once the site is live on allaboutthemusichub.org.';
