@@ -121,10 +121,10 @@ home = f'''<section class="deep hero"><style>
 <section class="band"><style>.ap{{display:grid;gap:36px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));align-items:center}}
 .nums{{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}}.nums div{{background:var(--bg);border-radius:16px;padding:20px 14px;text-align:center}}
 .nums b{{display:block;font:800 clamp(28px,4vw,40px) Montserrat,sans-serif;color:var(--redk)}}.nums span{{font-size:14px;color:var(--soft)}}</style>
-<div class="wrap ap"><div><h2>Thank you! Every basket delivered</h2>
-<p>Our Christmas Baskets Appeal 2026 reached its £1,200 target, and all 60 baskets have now been delivered to children at local nurseries. Thank you to everyone who donated, came to our fundraising night, packed and delivered. We've been doing this since 2011, and your support keeps it going.</p>
+<div class="wrap ap"><div><h2>Thank you! 63 Christmas baskets delivered</h2>
+<p>Together we filled 63 Christmas baskets for children at local nurseries, and this year we reached nurseries in Sandwell for the first time. Thank you to our artists, sponsors, hosts, nurseries, the Sangat, our volunteers and everyone who gave.</p>
 <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="community.html#baskets-video">Watch the video</a><a class="btn ghost" href="community.html#baskets">See the appeal</a></div></div>
-<div class="nums"><div><b>60</b><span>baskets delivered</span></div><div><b>£1,200</b><span>target reached</span></div><div><b>2011</b><span>running since</span></div></div></div></section>
+<div class="nums"><div><b>63</b><span>baskets delivered</span></div><div><b>£1,200</b><span>target reached</span></div><div><b>2011</b><span>running since</span></div></div></div></section>
 
 <section><style>.why{{display:grid;gap:36px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}}
 .why ul{{list-style:none;padding:0;margin:0;display:grid;gap:12px}}.why li{{display:flex;gap:14px;align-items:center;font-weight:700;font-size:18px;padding:16px 18px;border-radius:14px;background:var(--band)}}
@@ -140,7 +140,7 @@ write('index.html', 'Home',
 
 # ---------------- What's on ----------------
 past = [
-    ('10 Dec 2026', 'Bollywood Classics fundraising night', 'OMNOM, Birmingham', 'An evening of Bollywood classics raising money for our Christmas Baskets Appeal.'),
+    ('10 Dec 2026', 'Bollywood Classics fundraising night', 'OMNOM, Birmingham', 'A concert celebrating the legendary sisters Lata Ji and Asha Ji, raising money for our Christmas Baskets Appeal.'),
     ('29 May 2026', 'Lata Mangeshkar unplugged tribute concert', 'Palmer Tomkinson Centre, Leicester', 'An unplugged tribute to the legendary singer. Tickets were from £15.'),
     ('30 Apr 2026', 'Melody & Mindfulness', 'OMNOM, Birmingham, 7pm', 'The first night in our series of bhajans and guided meditation, with a restaurant discount for everyone who came.'),
 ]
@@ -192,16 +192,26 @@ write('services.html', 'Services', 'Services page for a community music hub with
 # ---------------- Community ----------------
 community = f'''<section id="baskets"><style>.cm{{display:grid;gap:36px;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr))}}
 .steps{{display:grid;gap:10px;margin:18px 0 24px}}.steps div{{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;padding:14px 16px;background:var(--band);border-radius:12px}}
-.steps b{{color:var(--redk)}}.bar{{height:14px;border-radius:99px;background:var(--band);overflow:hidden;margin:6px 0 4px}}.bar i{{display:block;height:100%;width:100%;background:var(--red)}}</style>
+.steps b{{color:var(--redk)}}.thanks{{list-style:none;padding:0;margin:0 0 1em;display:grid;gap:10px}}.thanks li{{position:relative;padding:12px 14px 12px 36px;background:var(--band);border-radius:12px}}.thanks li::before{{content:"";position:absolute;left:14px;top:20px;width:10px;height:10px;border-radius:50%;background:var(--red)}}
+.bar{{height:14px;border-radius:99px;background:var(--band);overflow:hidden;margin:6px 0 4px}}.bar i{{display:block;height:100%;width:100%;background:var(--red)}}</style>
 <div class="wrap cm"><div><h2>Christmas Baskets Appeal 2026</h2>
 <p>Every year since 2011 we've filled Christmas food baskets for children at local nurseries whose families are having a hard time. The nurseries decide who receives them, and we deliver them free of charge.</p>
-<p><b>Target reached.</b> This year we set out to fill 60 baskets at £20 each, raising £1,200. Thanks to our donors, volunteers and everyone who came to the Bollywood Classics night, we hit the target and every basket has been delivered.</p>
-<div class="bar" aria-label="£1,200 of £1,200 raised"><i></i></div><p class="note">£1,200 of £1,200 raised · 60 of 60 baskets delivered</p>
-<p>Thank you all. The appeal returns next Christmas.</p></div>
+<h3 style="font-size:26px;margin-top:1em">Thank you!</h3>
+<p><b>Together we filled 63 Christmas baskets</b> for children at local nurseries, and this year we reached nurseries in Sandwell for the first time. This would not have been possible without so many generous people:</p>
+<ul class="thanks">
+<li><b>Our wonderful artists,</b> who performed at our Bollywood Classics concert celebrating the legendary sisters Lata Ji and Asha Ji</li>
+<li><b>Smethwick Asian Funerals,</b> who raised funds at their annual remembrance event for families who have lost loved ones</li>
+<li><b>Friends of Hamstead Pavilion,</b> for hosting our packing day</li>
+<li><b>The nurseries and their staff,</b> for welcoming us and working with us to reach the children</li>
+<li><b>The Sangat and our whole community,</b> for every donation, big or small</li>
+<li><b>Our volunteers,</b> who packed, drove, delivered and shared the appeal</li></ul>
+<p>Christmas Baskets has been running since 2011, and this year we were proud to support and continue this sewa with All About The Music Hub.</p>
+<p><b>From all of us, thank you and Merry Christmas!</b></p></div>
 <div><h3>How this year's appeal ran</h3><div class="steps">
 <div><b>4 Dec</b><span>Deadline for nurseries to tell us about children in need</span></div>
 <div><b>10 Dec</b><span>Bollywood Classics fundraising night at OMNOM, Birmingham</span></div>
-<div><b>w/c 14 Dec</b><span>All 60 baskets delivered to nurseries</span></div></div>
+<div><b>Packing day</b><span>Baskets packed at Hamstead Pavilion, hosted by Friends of Hamstead Pavilion</span></div>
+<div><b>w/c 14 Dec</b><span>All 63 baskets delivered to nurseries in Birmingham and, for the first time, Sandwell</span></div></div>
 <p>Know a nursery that could use support next year? Ask them to <a href="contact.html">get in touch</a>.</p></div></div>
 <div class="wrap" id="baskets-video" style="margin-top:48px;scroll-margin-top:100px"><style>.vid{{display:grid;gap:32px;grid-template-columns:minmax(0,1fr) minmax(0,340px);align-items:center}}
 .vid blockquote{{margin:0 auto!important;max-width:340px!important;min-width:280px!important}}@media(max-width:760px){{.vid{{grid-template-columns:1fr}}}}</style>
