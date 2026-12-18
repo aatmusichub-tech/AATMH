@@ -163,9 +163,15 @@ whats = f'''<section><style>.ev{{display:grid;gap:0}}.ev article{{display:grid;g
 <dl><dt>When</dt><dd>Saturday 27 March 2027, 7.30 to 9.30pm (doors 7pm, 20-minute interval)</dd>
 <dt>Where</dt><dd>OMNOM Birmingham, 2 Fleet St, Birmingham B3 1JH</dd>
 <dt>Artists</dt><dd>Silpi Paul (vocal), Jason Kalidas (bansuri), Rajvir Singh Bhachu (tabla)</dd></dl>
-<div class="tix"><span><b>Zone A</b> front row £25</span><span><b>Zone B</b> second row £20</span><span><b>Zone C</b> £15</span></div>
-<p style="margin-top:18px">Tickets are sold only through our official Shopify store and Eventbrite. Seats are limited, so book early.</p>
-<a class="btn" href="contact.html?topic=Tickets">Ask about tickets</a></div></article>
+<div class="tix"><span><b>Zone A, VIP</b> £22.50 · priority entry and reserved front-row seating</span><span><b>Zone B, general admission</b> £13.50 · full programme</span></div>
+<p style="margin-top:18px">Book securely online through Zeffy: 100% of your ticket goes to All About The Music Hub. Seats are limited, so book early.</p>
+<a class="btn" href="#book-tickets">Book tickets</a></div></article>
+<div id="book-tickets" class="zf"><style>.zf{{margin-top:28px;scroll-margin-top:100px;background:var(--band);border-radius:22px;padding:28px}}.zf h3{{margin-bottom:14px}}</style>
+<h3>Book tickets for Symphony of Colours</h3>
+<div data-zeffy-embed data-form-url="/embed/ticketing/annual-gala-10195"></div>
+<div data-zeffy-embed-fallback style="display:none;"><div style="position:relative;overflow:hidden;height:450px;width:100%;padding-top:450px;"><iframe title="Ticket form powered by Zeffy" style="position:absolute;border:0;top:0;left:0;bottom:0;right:0;width:100%;height:100%" data-zeffy-embed-src="https://www.zeffy.com/embed/ticketing/annual-gala-10195" allowpaymentrequest allowtransparency="true"></iframe></div></div>
+<script src="https://www.zeffy.com/embed/v2/zeffy-embed.js" onerror="document.querySelectorAll('[data-zeffy-embed-fallback]').forEach(function(el){{el.style.display='block';el.querySelectorAll('iframe[data-zeffy-embed-src]').forEach(function(f){{f.src=f.getAttribute('data-zeffy-embed-src');}});}});"></script>
+<p class="note" style="margin-top:12px">Form not loading? <a href="https://www.zeffy.com/embed/ticketing/annual-gala-10195">Open the booking page</a>.</p></div>
 <div class="next"><div><h3>More dates for 2027 on the way</h3><p>Mailing list subscribers and our WhatsApp channel hear about concerts first.</p></div>
 <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="#signup">Get event news</a><a class="btn ghost" href="{SOCIAL[2][1]}">WhatsApp channel</a></div></div>
 <h2 style="margin-top:64px">Recent events</h2><div class="ev">{''.join(f'<article><time>{d}</time><div><h3>{t}</h3><div class="where">{w}</div><p>{x}</p></div></article>' for d, t, w, x in past)}</div>
@@ -299,7 +305,7 @@ privacy = f'''<section>{legal_css}<div class="wrap legal-doc">
 <li><b>Mailing list.</b> If you sign up, we collect your name, email address and how you describe yourself (for example, parent or teacher), so we can send you news about events, lessons and projects. We only add you once you confirm by email, and we rely on your consent. You can unsubscribe at any time using the link in every email.</li>
 <li><b>Volunteer sign-ups.</b> If you offer to volunteer, we collect your name, email, phone number (optional), how you would like to help and your availability, so we can contact you about volunteering. We rely on your consent.</li>
 <li><b>Enquiries.</b> The enquiry form opens your own email program, so we receive only what you choose to send us. We use it to reply to you. If you tick the box to keep updated, your name, email, phone and role are also added to our mailing list as above.</li>
-<li><b>Donations and tickets.</b> Donations are handled by SumUp, and tickets by Shopify or Eventbrite. They process your payment details under their own privacy policies. We receive only what we need to record your donation or booking.</li>
+<li><b>Donations and tickets.</b> Donations are handled by SumUp, and tickets by Zeffy. They process your payment details under their own privacy policies. We receive only what we need to record your donation or booking.</li>
 </ul>
 <h2>Who we share it with</h2>
 <p>We never sell your information. Our mailing list and volunteer forms are run by MailerLite, which stores the data on our behalf. Our website host keeps standard server logs (such as IP address, browser type and time of visit) for security. Our pages load fonts from Google Fonts, which means your browser connects to Google. We only share information otherwise where the law requires it.</p>
