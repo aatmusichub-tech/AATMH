@@ -1,0 +1,55 @@
+/* All About The Music Hub — shared styles. Logo grey #817d7d, logo red #ff5757 */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#1c1a1a);--ink:light-dark(#262323,#f2eeee);--soft:light-dark(#5e5959,#bdb6b6);
+--band:light-dark(#f4f1f1,#262323);--deep:#2b2828;--grey:#817d7d;--red:#ff5757;--redk:light-dark(#c8282e,#ff6b6b);--line:light-dark(#e4dfdf,#3a3535)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Montserrat,system-ui,sans-serif;line-height:1.08;margin:0 0 .5em;letter-spacing:-.01em}
+h1{font-size:clamp(34px,6vw,54px);font-weight:800}h2{font-size:clamp(28px,4vw,40px);font-weight:800}h3{font-size:21px;font-weight:700}
+p{margin:0 0 1em;max-width:68ch}a{color:var(--redk)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+section{padding:72px 0}.band{background:var(--band)}
+.deep{background:var(--deep);color:#f4f0f0}.deep p{color:#d8d2d2}.deep a{color:#ff8a8a}.deep .btn{color:#fff}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;background:#c8282e;color:#fff;font:700 16px Montserrat,sans-serif;text-decoration:none;border:0;cursor:pointer}
+.btn:hover{background:#a91f25}.btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.grid{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:28px}
+.card ul{margin:0;padding-left:1.1em}.card li{margin:.35em 0}
+.lead{font-size:20px;color:var(--soft)}
+.note{font-size:14px;color:var(--soft)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* header */
+header.top{background:#fff;color:#262323;border-bottom:1px solid #eee;position:sticky;top:0;z-index:10}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:78px;flex-wrap:wrap}
+header.top img{height:62px;width:auto;display:block}
+nav.main{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+nav.main a{color:#3b3737;text-decoration:none;font:700 15px Montserrat,sans-serif;padding:10px 12px;border-radius:10px}
+nav.main a:hover{background:#f5efef}nav.main a[aria-current=page]{color:#c8282e}
+nav.main a.donate{background:#c8282e;color:#fff;margin-left:6px}
+#menu{display:none;background:none;border:2px solid #3b3737;border-radius:10px;min-height:44px;padding:0 14px;font:700 15px Montserrat,sans-serif;color:#3b3737}
+@media(max-width:900px){#menu{display:block}nav.main{display:none;width:100%;flex-direction:column;align-items:stretch;padding-bottom:12px}nav.main.open{display:flex}nav.main a.donate{margin:6px 0 0;text-align:center}}
+
+/* page hero (inner pages) */
+.phero{background:var(--deep);color:#fff;padding:64px 0 56px;position:relative;overflow:hidden}
+.phero p{color:#ddd6d6;font-size:19px}
+.phero svg{position:absolute;right:-40px;top:0;height:100%;width:min(55%,560px);opacity:.9}
+.phero .wrap{position:relative}
+
+/* forms */
+form label{display:block;font-weight:700;font-size:15px;margin:0 0 6px}
+input,select,textarea{width:100%;font-size:16px;line-height:1.4;font-family:inherit;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);min-height:48px}
+textarea{min-height:140px;resize:vertical}
+.fields{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.fields .full{grid-column:1/-1}
+.msg{margin-top:14px;padding:14px 16px;border-radius:12px;background:var(--band);display:none}.msg.show{display:block}
+.deep input,.deep select{background:#fff;color:#262323;border-color:#fff}
+
+/* footer */
+footer{background:#1e1c1c;color:#cfc8c8;padding:56px 0 32px;font-size:15px}
+footer a{color:#fff}footer h3{color:#fff;font-size:16px}
+footer .cols{display:grid;gap:32px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+footer ul{list-style:none;margin:0;padding:0}footer li{margin:6px 0}
+footer .legal{border-top:1px solid #3a3535;margin-top:36px;padding-top:20px;font-size:13px;color:#9d9595}

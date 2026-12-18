@@ -1,0 +1,272 @@
+"""Builds the All About The Music Hub static site into ../site from one template."""
+import math, pathlib, html
+
+OUT = pathlib.Path(__file__).resolve().parent.parent / 'site'
+SITE = 'https://www.allaboutthemusichub.org'
+EMAIL, PHONE, PHONE_T = 'hello@allaboutthemusichub.org', '+44 7476 402805', '+447476402805'
+DONATE = 'https://pay.sumup.com/b2c/QVKYC2MQ'
+APPEAL = 'https://pay.sumup.com/b2c/QOPTLHET'
+SOCIAL = [('Instagram', 'https://www.instagram.com/all.about.themusic/'),
+          ('Facebook', 'https://www.facebook.com/share/14E6sHYgK5q/'),
+          ('WhatsApp channel', 'https://whatsapp.com/channel/0029VbAQcsL5K3zdomLcnS1w'),
+          ('TikTok', 'https://www.tiktok.com/@allaboutthemusichub')]
+NAV = [('index.html', 'Home'), ('whats-on.html', "What's on"), ('services.html', 'Services'),
+       ('community.html', 'Community'), ('about.html', 'About'), ('contact.html', 'Contact')]
+ROLES = ['Student / learner', 'Parent or carer', 'Music tutor / teacher', 'Music practitioner',
+         'School or organisation', 'Community group', 'Supporter / volunteer', 'Other']
+
+HOT = """<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>"""
+
+
+def strings_svg(w=560, h=460, n=9, cls=''):
+    """The logo's motif: a fan of sweeping strings with red dots where they start."""
+    paths, dots = [], []
+    for i in range(n):
+        x0 = 120 + i * 30
+        y0 = 40 + i * 6
+        c1 = (x0 + 140, y0 + 60 + i * 8)
+        c2 = (x0 - 220, h - 160 + i * 6)
+        x1, y1 = 40 + i * 52, h - 10
+        op = 0.55 + 0.45 * (i / (n - 1))
+        paths.append(f'<path d="M{x0} {y0} C{c1[0]} {c1[1]} {c2[0]} {c2[1]} {x1} {y1}" stroke="#c9c3c3" stroke-opacity="{op:.2f}" stroke-width="3.5" fill="none" stroke-linecap="round"/>')
+        dots.append(f'<circle cx="{x0}" cy="{y0}" r="7" fill="#ff5757"/>')
+    note = ('<g fill="#ff5757"><ellipse cx="468" cy="96" rx="20" ry="14" transform="rotate(-20 468 96)"/>'
+            '<rect x="484" y="20" width="5" height="76" rx="2"/></g>'
+            '<g fill="#f4f0f0" opacity=".85"><ellipse cx="60" cy="330" rx="15" ry="11" transform="rotate(-20 60 330)"/>'
+            '<rect x="72" y="270" width="4" height="60" rx="2"/><path d="M76 270 q26 10 22 36 q-6 -18 -22 -20z"/></g>')
+    return (f'<svg class="{cls}" viewBox="0 0 {w} {h}" aria-hidden="true" preserveAspectRatio="xMidYMid meet">'
+            + ''.join(paths) + ''.join(dots) + note + '</svg>')
+
+
+def signup(title='Join the Music Hub mailing list',
+           text='Be first to hear about concerts, workshops and community projects. No spam, unsubscribe any time.',
+           pid='s'):
+    opts = ''.join(f'<option>{r}</option>' for r in ROLES)
+    return f'''<section class="deep" id="signup"><style>
+.su{{display:grid;gap:36px;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));align-items:center}}
+.su .fields{{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}}
+.su .msg{{background:#3a3535;color:#fff}}</style>
+<div class="wrap su"><div><h2>{title}</h2><p>{text}</p></div>
+<form class="signup" novalidate><div class="fields">
+<div><label for="{pid}-name">First name</label><input id="{pid}-name" name="fields[name]" autocomplete="given-name"></div>
+<div><label for="{pid}-email">Email</label><input id="{pid}-email" name="fields[email]" type="email" autocomplete="email" required></div>
+<div class="full"><label for="{pid}-type">I am a…</label><select id="{pid}-type" name="fields[type]">{opts}</select></div>
+<input type="hidden" name="ml-submit" value="1"><input type="hidden" name="anticsrf" value="true">
+<div class="full"><button class="btn" type="submit">Subscribe</button></div></div>
+<p class="msg" role="status"></p></form></div></section>'''
+
+
+def page(fname, title, desc, body, hero=None):
+    nav = ''.join(f'<a href="{h}"{" aria-current=page" if h == fname else ""}>{t}</a>' for h, t in NAV)
+    soc = ''.join(f'<li><a href="{u}">{t}</a></li>' for t, u in SOCIAL)
+    links = ''.join(f'<li><a href="{h}">{t}</a></li>' for h, t in NAV[1:])
+    hero_html = ''
+    if hero:
+        hero_html = f'''<section class="phero">{strings_svg()}<div class="wrap"><h1>{hero[0]}</h1><p>{hero[1]}</p></div></section>'''
+    full_title = 'All About The Music Hub' if fname == 'index.html' else f'{title} | All About The Music Hub'
+    return f'''<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{full_title}</title>
+<meta name="claude:search" content="{html.escape(desc)}">
+<meta name="description" content="{html.escape(desc)}">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head><body>
+<header class="top"><div class="wrap">
+<a href="index.html" aria-label="All About The Music Hub, home"><img src="logo.png" alt="All About The Music Hub: Learn. Play. Perform." width="124" height="62"></a>
+<button id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="main" id="nav" aria-label="Main">{nav}<a class="donate" href="{DONATE}">Donate</a></nav>
+</div></header>
+<main>{hero_html}{body}</main>
+<footer><div class="wrap"><div class="cols">
+<div><h3>All About The Music Hub</h3><p>A non-profit community music initiative in Birmingham. Learn. Play. Perform.</p><a class="btn" href="{DONATE}">Donate</a></div>
+<div><h3>Explore</h3><ul>{links}</ul></div>
+<div><h3>Contact</h3><ul><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li><a href="tel:{PHONE_T}">{PHONE}</a></li></ul></div>
+<div><h3>Follow us</h3><ul>{soc}</ul></div>
+</div><p class="legal">All About The Music Hub CIC · Company no. 16560445 · <a href="privacy.html">Privacy policy</a> · <a href="legal-notice.html">Legal notice</a></p></div></footer>
+<script src="site.js"></script>{HOT}
+</body></html>'''
+
+
+def write(fname, *a, **k):
+    (OUT / fname).write_text(page(fname, *a, **k), encoding='utf-8')
+
+
+# ---------------- Home ----------------
+pillars = [
+    ('Learn', 'One-to-one and group lessons, inclusive workshops and mentoring for all ages and abilities.'),
+    ('Play', 'Music clubs, ensembles, jam sessions and family-friendly music-making where everyone can explore sound.'),
+    ('Perform', 'Concerts, showcases and community events that build real stage confidence.'),
+]
+diff = ['Accessible music education for all ages', 'Community-led and collaborative',
+        'Real performance opportunities', 'Programmes open to every skill level']
+home = f'''<section class="deep hero"><style>
+.hero{{padding:0;overflow:hidden}}.hero .wrap{{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:24px;align-items:center;min-height:540px}}
+.hero h1{{color:#fff}}.hero .lead{{color:#ddd6d6}}.hero .cta{{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}}
+.hero svg{{width:100%;height:auto;max-height:520px}}.tag{{display:flex;gap:18px;font:800 20px Montserrat,sans-serif;color:#ff8a8a;margin-bottom:18px}}
+@media(max-width:820px){{.hero .wrap{{grid-template-columns:1fr;padding-top:48px}}.hero svg{{max-height:300px}}}}</style>
+<div class="wrap"><div><div class="tag"><span>Learn.</span><span>Play.</span><span>Perform.</span></div>
+<h1>Music for everyone in our community</h1>
+<p class="lead">All About The Music Hub is a non-profit community music initiative in Birmingham, built to connect, inspire and empower through music.</p>
+<div class="cta"><a class="btn" href="whats-on.html">See what's on</a><a class="btn ghost" href="contact.html">Get in touch</a></div></div>
+{strings_svg()}</div></section>
+
+<section><style>.pil .card h3{{color:var(--redk);font-size:28px}}.pil .card{{border-top:6px solid var(--red)}}</style>
+<div class="wrap"><h2>Three ways to be part of it</h2><p class="lead">We believe everyone should have the chance to experience music, whether that's learning an instrument, performing or joining a musical community.</p>
+<div class="grid pil">{''.join(f'<div class="card"><h3>{t}</h3><p>{d}</p><a href="services.html#{t.lower()}">More about {t.lower()}ing</a></div>' for t, d in pillars)}</div></div></section>
+
+<section class="band"><style>.ap{{display:grid;gap:36px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));align-items:center}}
+.nums{{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}}.nums div{{background:var(--bg);border-radius:16px;padding:20px 14px;text-align:center}}
+.nums b{{display:block;font:800 clamp(28px,4vw,40px) Montserrat,sans-serif;color:var(--redk)}}.nums span{{font-size:14px;color:var(--soft)}}</style>
+<div class="wrap ap"><div><h2>Christmas Baskets Appeal 2026</h2>
+<p>Since 2011 we've filled Christmas food baskets for children at local nurseries whose families are struggling. Nurseries choose who receives them and we deliver them free. This year we're filling 60 baskets, and every £20 fills one.</p>
+<div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="{APPEAL}">Fill a basket</a><a class="btn ghost" href="community.html#baskets">About the appeal</a></div></div>
+<div class="nums"><div><b>60</b><span>baskets</span></div><div><b>£20</b><span>fills one</span></div><div><b>£1,200</b><span>target</span></div></div></div></section>
+
+<section><style>.why{{display:grid;gap:36px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}}
+.why ul{{list-style:none;padding:0;margin:0;display:grid;gap:12px}}.why li{{display:flex;gap:14px;align-items:center;font-weight:700;font-size:18px;padding:16px 18px;border-radius:14px;background:var(--band)}}
+.why li::before{{content:"";flex:none;width:14px;height:14px;border-radius:50%;background:var(--red)}}</style>
+<div class="wrap why"><div><h2>Music should be joyful and inclusive</h2><p class="lead">Our team brings experience, passion and a shared commitment to making music accessible, engaging and inspiring.</p>
+<p>We also work with schools, workplaces and community spaces, planning music events, running creative workshops and providing tutors, facilitators and performers.</p>
+<a class="btn" href="services.html#organisations">Work with us</a></div>
+<ul>{''.join(f'<li>{d}</li>' for d in diff)}</ul></div></section>
+{signup()}'''
+write('index.html', 'Home',
+      'Home page of a community music hub website with a dark hero of sweeping strings and red dots, three cards for learning, playing and performing, a Christmas appeal panel and a mailing list signup. Similar to a charity or music school homepage.',
+      home)
+
+# ---------------- What's on ----------------
+past = [
+    ('10 Dec 2026', 'Bollywood Classics fundraising night', 'OMNOM, Birmingham', 'An evening of Bollywood classics raising money for our Christmas Baskets Appeal.'),
+    ('29 May 2026', 'Lata Mangeshkar unplugged tribute concert', 'Palmer Tomkinson Centre, Leicester', 'An unplugged tribute to the legendary singer. Tickets were from £15.'),
+    ('30 Apr 2026', 'Melody & Mindfulness', 'OMNOM, Birmingham, 7pm', 'The first night in our series of bhajans and guided meditation, with a restaurant discount for everyone who came.'),
+]
+whats = f'''<section><style>.ev{{display:grid;gap:0}}.ev article{{display:grid;grid-template-columns:150px minmax(0,1fr);gap:24px;padding:26px 0;border-bottom:1px solid var(--line)}}
+.ev time{{font:800 20px Montserrat,sans-serif;color:var(--redk)}}.ev h3{{margin-bottom:4px}}.ev .where{{color:var(--soft);font-weight:700;margin-bottom:8px}}
+@media(max-width:600px){{.ev article{{grid-template-columns:1fr;gap:6px}}}}
+.next{{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));align-items:center;background:var(--band);border-radius:22px;padding:36px}}</style>
+<div class="wrap"><div class="next"><div><h2>New dates for 2027 are on the way</h2><p>Mailing list subscribers and our WhatsApp channel hear about concerts first. Sign up below or follow us so you don't miss out.</p></div>
+<div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="#signup">Get event news</a><a class="btn ghost" href="{SOCIAL[2][1]}">WhatsApp channel</a></div></div>
+<h2 style="margin-top:64px">Recent events</h2><div class="ev">{''.join(f'<article><time>{d}</time><div><h3>{t}</h3><div class="where">{w}</div><p>{x}</p></div></article>' for d, t, w, x in past)}</div>
+<p style="margin-top:32px">Would you like us to perform at your event or run a music session for your group? <a href="contact.html">Get in touch</a>.</p></div></section>
+{signup('Hear about the next concert first')}'''
+write('whats-on.html', "What's on", "Events page for a community music hub listing upcoming concert news and recent events in Birmingham and Leicester as a dated list, with a mailing list signup. Similar to a venue's what's on or events listing.",
+      whats, hero=("What's on", 'Concerts, showcases and community music nights across Birmingham and beyond.'))
+
+# ---------------- Services ----------------
+svc = [
+    ('learn', 'Learn', ['One-to-one and group music lessons', 'Inclusive workshops for all levels', 'Introductory sessions for schools and community groups', 'Pathways into creative careers through mentoring and guidance']),
+    ('play', 'Play', ['Music clubs, ensembles and jam sessions', 'Family-friendly creative music-making', 'Inclusive spaces to explore sound and collaborate', 'Peer-to-peer music learning and sharing']),
+    ('perform', 'Perform', ['Live concerts and showcases', 'Performances in community spaces and at public events', 'Building stage confidence and experience', 'Sharing music with audiences']),
+    ('organisations', 'For organisations', ['Planning and delivering music-based events', 'Coordinating performances or showcases', 'Creative workshops for audiences or staff', 'Providing tutors, facilitators and performers']),
+]
+services = f'''<section><style>.sv{{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}}
+.sv .card{{scroll-margin-top:100px}}.sv h2{{font-size:30px;color:var(--redk)}}.sv .who{{font-weight:700;color:var(--soft)}}</style>
+<div class="wrap"><div class="sv">{''.join(f'<div class="card" id="{i}"><h2>{t}</h2>' + ('<p class="who">For schools, workplaces and community spaces</p>' if i == 'organisations' else '<p class="who">For all ages and abilities</p>') + '<ul>' + ''.join(f'<li>{x}</li>' for x in items) + '</ul></div>' for i, t, items in svc)}</div>
+<div class="card" style="margin-top:40px;display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between;background:var(--band);border:0">
+<div><h2 style="margin:0">Ask us about lessons, sessions or bookings</h2><p style="margin:.4em 0 0">Tell us what you're looking for and we'll get back to you.</p></div><a class="btn" href="contact.html">Make an enquiry</a></div></div></section>'''
+write('services.html', 'Services', 'Services page for a community music hub with four cards: learn, play, perform and services for organisations, each a short list, plus an enquiry button. Similar to a music school or arts charity services page.',
+      services, hero=('Learn. Play. Perform.', 'Lessons, groups and performance opportunities for all ages and abilities, plus music for schools and organisations.'))
+
+# ---------------- Community ----------------
+community = f'''<section id="baskets"><style>.cm{{display:grid;gap:36px;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr))}}
+.steps{{display:grid;gap:10px;margin:18px 0 24px}}.steps div{{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;padding:14px 16px;background:var(--band);border-radius:12px}}
+.steps b{{color:var(--redk)}}.bar{{height:14px;border-radius:99px;background:var(--band);overflow:hidden;margin:6px 0 4px}}.bar i{{display:block;height:100%;width:100%;background:var(--red)}}</style>
+<div class="wrap cm"><div><h2>Christmas Baskets Appeal 2026</h2>
+<p>Every year since 2011 we've filled Christmas food baskets for children at local nurseries whose families are having a hard time. The nurseries decide who receives them, and we deliver them free of charge.</p>
+<p>This year our goal is 60 baskets. £20 fills one, so we're aiming to raise £1,200.</p>
+<a class="btn" href="{APPEAL}">Donate to the appeal</a></div>
+<div><h3>How this year's appeal ran</h3><div class="steps">
+<div><b>4 Dec</b><span>Deadline for nurseries to tell us about children in need</span></div>
+<div><b>10 Dec</b><span>Bollywood Classics fundraising night at OMNOM, Birmingham</span></div>
+<div><b>w/c 14 Dec</b><span>Baskets delivered to nurseries</span></div></div>
+<p>Know a nursery that could use support next year? Ask them to <a href="contact.html">get in touch</a>.</p></div></div></section>
+
+<section class="band"><div class="wrap grid">
+<div class="card"><h3>Melody &amp; Mindfulness</h3><p>A series of evenings combining bhajans and guided meditation. The first was held at OMNOM Birmingham in April 2026.</p><a href="whats-on.html">See what's on</a></div>
+<div class="card"><h3>Volunteer with us</h3><p>Help at concerts, workshops and community projects like the Christmas Baskets Appeal.</p><a href="#volunteer">Sign up to volunteer</a></div>
+<div class="card"><h3>Support the Hub</h3><p>We're a community interest company. Donations help us keep music accessible to everyone.</p><a href="{DONATE}">Make a donation</a></div>
+</div></section>
+
+<section id="volunteer"><style>.vo{{display:grid;gap:36px;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));align-items:start}}#volunteer{{scroll-margin-top:90px}}</style>
+<div class="wrap vo"><div><h2>Volunteer for community projects</h2>
+<p class="lead">From setting up concerts to packing Christmas baskets, volunteers make our projects happen.</p>
+<p>Tell us how you'd like to help and when you're free. We'll email you to confirm, then get in touch when something comes up that suits you.</p></div>
+<form class="signup card" data-ml="206421332659799438" data-done="Thank you for offering to help! Please click the link in the email we've just sent to confirm, and we'll be in touch." novalidate><div class="fields">
+<div><label for="v-name">First name</label><input id="v-name" name="fields[name]" autocomplete="given-name" required></div>
+<div><label for="v-last">Last name</label><input id="v-last" name="fields[last_name]" autocomplete="family-name"></div>
+<div><label for="v-email">Email</label><input id="v-email" name="fields[email]" type="email" autocomplete="email" required></div>
+<div><label for="v-phone">Phone (optional)</label><input id="v-phone" name="fields[phone]" type="tel" autocomplete="tel"></div>
+<div class="full"><label for="v-help">How I can help</label><textarea id="v-help" name="fields[how_i_can_help]" placeholder="For example: events, setting up, social media, driving, fundraising"></textarea></div>
+<div class="full"><label for="v-avail">Availability</label><input id="v-avail" name="fields[availability]" placeholder="For example: weekday evenings, Saturdays"></div>
+<input type="hidden" name="ml-submit" value="1"><input type="hidden" name="anticsrf" value="true">
+<div class="full"><button class="btn" type="submit">Sign up to volunteer</button></div></div>
+<p class="msg" role="status"></p></form></div></section>
+{signup('Stay connected', 'Get news about community projects and events.')}'''
+write('community.html', 'Community', "Community page for a music hub covering a Christmas food basket appeal with key dates, a mindfulness music series, volunteering and donations, plus a signup. Similar to a charity's community projects page.",
+      community, hero=('Music that gives back', 'Community projects, fundraising and ways to get involved.'))
+
+# ---------------- About ----------------
+team = ['Mrs Pawanjit K Ubhi', 'Mr Harvi Malhi', 'Mr Santha S Ubhi']
+about = f'''<section><style>.ab{{display:grid;gap:40px;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr))}}
+.team{{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}}
+.team div{{padding:22px;border-radius:16px;background:var(--band);font:700 18px Montserrat,sans-serif}}
+.team div::before{{content:"";display:block;width:44px;height:44px;border-radius:50%;background:var(--red);margin-bottom:14px}}</style>
+<div class="wrap ab"><div><h2>Who we are</h2>
+<p class="lead">All About The Music Hub CIC is a non-profit community music initiative based in Birmingham.</p>
+<p>We believe every person should have the chance to experience music, whether by learning an instrument, performing or joining a musical community. The Hub brings together music opportunities, support networks and a creative space for growth.</p>
+<p>Our team brings experience, passion and a shared commitment to making music accessible, engaging and inspiring, because music should be a joyful, inclusive experience for everyone.</p></div>
+<div><h2>What makes us different</h2><ul class="card" style="padding-left:2em">{''.join(f'<li>{d}</li>' for d in diff)}</ul></div></div>
+<div class="wrap" style="margin-top:56px"><h2>Our team</h2><div class="team">{''.join(f'<div>{n}</div>' for n in team)}</div></div></section>
+{signup()}'''
+write('about.html', 'About', "About page for a community music hub with its story and values, what makes it different and a row of team member names, plus a signup. Similar to a charity or community interest company about page.",
+      about, hero=('About the Hub', 'Built to connect, inspire and empower through music.'))
+
+# ---------------- Contact ----------------
+topics = ['Lessons', 'Workshops or groups', 'Booking a performance', 'Schools and organisations', 'Volunteering', 'Christmas Baskets Appeal', 'Something else']
+ropts = ''.join(f'<option>{r}</option>' for r in ROLES)
+topts = ''.join(f'<option>{t}</option>' for t in topics)
+contact = f'''<section><style>.ct{{display:grid;gap:40px;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}}@media(max-width:860px){{.ct{{grid-template-columns:1fr}}}}
+.direct a{{font-weight:700}}.direct li{{margin:8px 0}}</style>
+<div class="wrap ct"><form id="enquiry" class="card" novalidate><h2>Send us an enquiry</h2>
+<div class="fields">
+<div><label for="q-name">Your name</label><input id="q-name" required autocomplete="name"></div>
+<div><label for="q-email">Email</label><input id="q-email" type="email" required autocomplete="email"></div>
+<div><label for="q-phone">Phone (optional)</label><input id="q-phone" type="tel" autocomplete="tel"></div>
+<div><label for="q-role">I am a…</label><select id="q-role">{ropts}</select></div>
+<div class="full"><label for="q-topic">What's it about?</label><select id="q-topic">{topts}</select></div>
+<div class="full"><label for="q-message">Message</label><textarea id="q-message" required></textarea></div>
+<div class="full"><button class="btn" type="submit">Send enquiry</button></div></div>
+<p class="msg" role="status"></p></form>
+<div class="direct"><h2>Contact us directly</h2><ul style="list-style:none;padding:0">
+<li>Email: <a href="mailto:{EMAIL}">{EMAIL}</a></li><li>Phone: <a href="tel:{PHONE_T}">{PHONE}</a></li></ul>
+<h3 style="margin-top:28px">Follow us</h3><ul style="list-style:none;padding:0">{''.join(f'<li><a href="{u}">{t}</a></li>' for t, u in SOCIAL)}</ul>
+<h3 style="margin-top:28px">Support us</h3><p>Help keep community music accessible.</p><a class="btn" href="{DONATE}">Donate</a></div></div></section>
+<script>{{const t=new URLSearchParams(location.search).get('topic'),s=document.getElementById('q-topic');if(t&&s)[...s.options].forEach(o=>{{if(o.text===t)s.value=t}})}}</script>
+{signup()}'''
+write('contact.html', 'Contact', 'Contact page for a community music hub with an enquiry form (name, email, phone, role, topic, message), direct email and phone, social links and a donate button. Similar to a charity contact page.',
+      contact, hero=('Get in touch', "Questions about lessons, events, bookings or volunteering? We'd love to hear from you."))
+
+# ---------------- Privacy and legal (stubs that point to existing text) ----------------
+for f, t in [('privacy.html', 'Privacy policy'), ('legal-notice.html', 'Legal notice')]:
+    write(f, t, f'{t} page for a community music hub website.',
+          f'<section><div class="wrap"><p>All About The Music Hub CIC, company no. 16560445. Contact: <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>'
+          f'<p class="note">To be completed: paste in the {t.lower()} text from the current website before switching domains.</p></div></section>',
+          hero=(t, 'All About The Music Hub CIC'))
+print('built', sorted(p.name for p in OUT.glob('*.html')))
+
+# ---------------- Old SiteHub addresses -> new pages (GitHub Pages has no server redirects) ----------------
+OLD = {'what-s-on': 'whats-on.html', 'services': 'services.html', 'about': 'about.html',
+       'christmas-baskets': 'community.html', 'privacy': 'privacy.html', 'legal-notice': 'legal-notice.html',
+       'events-item': 'whats-on.html'}
+for old, new in OLD.items():
+    d = OUT / old
+    d.mkdir(exist_ok=True)
+    (d / 'index.html').write_text(
+        f'<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><title>Moved</title>'
+        f'<link rel="canonical" href="../{new}"><meta http-equiv="refresh" content="0; url=../{new}"></head>'
+        f'<body><p>This page has moved: <a href="../{new}">continue</a>.</p></body></html>', encoding='utf-8')
+print('redirects', sorted(OLD))
