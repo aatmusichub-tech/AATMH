@@ -230,6 +230,7 @@ topics = ['Lessons', 'Workshops or groups', 'Booking a performance', 'Schools an
 ropts = ''.join(f'<option>{r}</option>' for r in ROLES)
 topts = ''.join(f'<option>{t}</option>' for t in topics)
 contact = f'''<section><style>.ct{{display:grid;gap:40px;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}}@media(max-width:860px){{.ct{{grid-template-columns:1fr}}}}
+.optin{{display:flex;gap:12px;align-items:flex-start}}.optin input{{width:22px;min-height:22px;height:22px;flex:none;margin-top:2px;accent-color:#c8282e}}.optin label{{font-weight:400;margin:0}}
 .direct a{{font-weight:700}}.direct li{{margin:8px 0}}</style>
 <div class="wrap ct"><form id="enquiry" class="card" novalidate><h2>Send us an enquiry</h2>
 <div class="fields">
@@ -239,6 +240,7 @@ contact = f'''<section><style>.ct{{display:grid;gap:40px;grid-template-columns:m
 <div><label for="q-role">I am a…</label><select id="q-role">{ropts}</select></div>
 <div class="full"><label for="q-topic">What's it about?</label><select id="q-topic">{topts}</select></div>
 <div class="full"><label for="q-message">Message</label><textarea id="q-message" required></textarea></div>
+<div class="full optin"><input id="q-optin" type="checkbox"><label for="q-optin">Keep me updated about lessons, events and news by email (we'll send a link to confirm)</label></div>
 <div class="full"><button class="btn" type="submit">Send enquiry</button></div></div>
 <p class="msg" role="status"></p></form>
 <div class="direct"><h2>Contact us directly</h2><ul style="list-style:none;padding:0">

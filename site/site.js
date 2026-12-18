@@ -30,7 +30,7 @@
       msg.classList.add('show');
     });
   });
-  if (document.querySelector('form.signup') && !document.getElementById('ml-sink')) {
+  if (document.querySelector('form.signup, #enquiry') && !document.getElementById('ml-sink')) {
     const fr = document.createElement('iframe');
     fr.name = fr.id = 'ml-sink'; fr.hidden = true; fr.title = 'signup';
     document.body.appendChild(fr);
@@ -46,8 +46,25 @@
       const v = id => document.getElementById(id).value.trim();
       const subject = `Website enquiry: ${v('q-topic')} (${v('q-name')})`;
       const body = `Name: ${v('q-name')}\nEmail: ${v('q-email')}\nPhone: ${v('q-phone') || '-'}\nI am: ${v('q-role')}\nAbout: ${v('q-topic')}\n\n${v('q-message')}`;
+      // Optional opt-in: also subscribe them via the MailerLite "Message" form
+      let extra = '';
+      if (document.getElementById('q-optin')?.checked) {
+        if (live) {
+          const s = document.createElement('form');
+          s.action = ML.replace('159042700930188610', '159130499810330036');
+          s.method = 'post'; s.target = 'ml-sink'; s.hidden = true;
+          const add = (k, val) => { const i = document.createElement('input'); i.type = 'hidden'; i.name = k; i.value = val; s.appendChild(i); };
+          add('fields[name]', v('q-name')); add('fields[email]', v('q-email'));
+          add('fields[phone]', v('q-phone')); add('fields[type]', v('q-role'));
+          add('ml-submit', '1'); add('anticsrf', 'true');
+          document.body.appendChild(s); s.submit(); s.remove();
+          extra = ' We\'ve also sent you an email to confirm your subscription.';
+        } else {
+          extra = ' (Preview only: the mailing list opt-in connects to MailerLite once the site is live.)';
+        }
+      }
       location.href = 'mailto:hello@allaboutthemusichub.org?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-      msg.textContent = 'Your email app should now open with your message ready to send. If it doesn\'t, email us at hello@allaboutthemusichub.org.';
+      msg.textContent = 'Your email app should now open with your message ready to send. If it doesn\'t, email us at hello@allaboutthemusichub.org.' + extra;
       msg.classList.add('show');
     });
   }
