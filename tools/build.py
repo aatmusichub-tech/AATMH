@@ -147,8 +147,26 @@ past = [
 whats = f'''<section><style>.ev{{display:grid;gap:0}}.ev article{{display:grid;grid-template-columns:150px minmax(0,1fr);gap:24px;padding:26px 0;border-bottom:1px solid var(--line)}}
 .ev time{{font:800 20px Montserrat,sans-serif;color:var(--redk)}}.ev h3{{margin-bottom:4px}}.ev .where{{color:var(--soft);font-weight:700;margin-bottom:8px}}
 @media(max-width:600px){{.ev article{{grid-template-columns:1fr;gap:6px}}}}
-.next{{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));align-items:center;background:var(--band);border-radius:22px;padding:36px}}</style>
-<div class="wrap"><div class="next"><div><h2>New dates for 2027 are on the way</h2><p>Mailing list subscribers and our WhatsApp channel hear about concerts first. Sign up below or follow us so you don't miss out.</p></div>
+.feat{{display:grid;grid-template-columns:200px minmax(0,1fr);background:var(--deep);color:#f4f0f0;border-radius:24px;overflow:hidden}}
+.feat .date{{background:#c8282e;color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:28px;text-align:center;font-family:Montserrat,sans-serif}}
+.feat .date b{{font-size:64px;line-height:1}}.feat .date span{{font-weight:800;font-size:20px}}
+.feat .body{{padding:36px}}.feat h2{{color:#fff}}.feat p{{color:#ddd6d6}}.feat .kicker{{color:#ff8a8a;font-weight:800;font-family:Montserrat,sans-serif;margin-bottom:8px}}
+.feat dl{{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 18px;margin:20px 0}}.feat dt{{font-weight:700;color:#fff}}.feat dd{{margin:0;color:#ddd6d6}}
+.tix{{display:flex;gap:10px;flex-wrap:wrap}}.tix span{{background:#3a3535;border-radius:12px;padding:10px 14px}}.tix b{{color:#fff}}
+.feat .btn{{color:#fff}}
+@media(max-width:700px){{.feat{{grid-template-columns:1fr}}.feat .date{{flex-direction:row;gap:14px;padding:18px}}.feat .date b{{font-size:44px}}.feat .body{{padding:24px}}}}
+.next{{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));align-items:center;background:var(--band);border-radius:22px;padding:36px;margin-top:40px}}</style>
+<div class="wrap"><h2>Coming up</h2>
+<article class="feat"><div class="date"><b>27</b><span>March 2027</span></div><div class="body">
+<div class="kicker">Concert · OMNOM Birmingham</div><h2>Symphony of Colours</h2>
+<p>Two concerts, one night: an evening of Hindustani classical music celebrating Holi, the festival of colours. For the first time, three musicians from the great Benaras tradition share a stage. Jason Kalidas plays a bansuri (bamboo flute) recital, then Silpi Paul gives a vocal recital, with Rajvir Singh Bhachu on tabla throughout.</p>
+<dl><dt>When</dt><dd>Saturday 27 March 2027, 7.30 to 9.30pm (doors 7pm, 20-minute interval)</dd>
+<dt>Where</dt><dd>OMNOM Birmingham, 2 Fleet St, Birmingham B3 1JH</dd>
+<dt>Artists</dt><dd>Silpi Paul (vocal), Jason Kalidas (bansuri), Rajvir Singh Bhachu (tabla)</dd></dl>
+<div class="tix"><span><b>Zone A</b> front row £25</span><span><b>Zone B</b> second row £20</span><span><b>Zone C</b> £15</span></div>
+<p style="margin-top:18px">Tickets are sold only through our official Shopify store and Eventbrite. Seats are limited, so book early.</p>
+<a class="btn" href="contact.html?topic=Tickets">Ask about tickets</a></div></article>
+<div class="next"><div><h3>More dates for 2027 on the way</h3><p>Mailing list subscribers and our WhatsApp channel hear about concerts first.</p></div>
 <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="#signup">Get event news</a><a class="btn ghost" href="{SOCIAL[2][1]}">WhatsApp channel</a></div></div>
 <h2 style="margin-top:64px">Recent events</h2><div class="ev">{''.join(f'<article><time>{d}</time><div><h3>{t}</h3><div class="where">{w}</div><p>{x}</p></div></article>' for d, t, w, x in past)}</div>
 <p style="margin-top:32px">Would you like us to perform at your event or run a music session for your group? <a href="contact.html">Get in touch</a>.</p></div></section>
@@ -226,7 +244,7 @@ write('about.html', 'About', "About page for a community music hub with its stor
       about, hero=('About the Hub', 'Built to connect, inspire and empower through music.'))
 
 # ---------------- Contact ----------------
-topics = ['Lessons', 'Workshops or groups', 'Booking a performance', 'Schools and organisations', 'Volunteering', 'Christmas Baskets Appeal', 'Something else']
+topics = ['Tickets', 'Lessons', 'Workshops or groups', 'Booking a performance', 'Schools and organisations', 'Volunteering', 'Christmas Baskets Appeal', 'Something else']
 ropts = ''.join(f'<option>{r}</option>' for r in ROLES)
 topts = ''.join(f'<option>{t}</option>' for t in topics)
 contact = f'''<section><style>.ct{{display:grid;gap:40px;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}}@media(max-width:860px){{.ct{{grid-template-columns:1fr}}}}
@@ -252,23 +270,61 @@ contact = f'''<section><style>.ct{{display:grid;gap:40px;grid-template-columns:m
 write('contact.html', 'Contact', 'Contact page for a community music hub with an enquiry form (name, email, phone, role, topic, message), direct email and phone, social links and a donate button. Similar to a charity contact page.',
       contact, hero=('Get in touch', "Questions about lessons, events, bookings or volunteering? We'd love to hear from you."))
 
-# ---------------- Privacy and legal (stubs that point to existing text) ----------------
-for f, t in [('privacy.html', 'Privacy policy'), ('legal-notice.html', 'Legal notice')]:
-    write(f, t, f'{t} page for a community music hub website.',
-          f'<section><div class="wrap"><p>All About The Music Hub CIC, company no. 16560445. Contact: <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>'
-          f'<p class="note">To be completed: paste in the {t.lower()} text from the current website before switching domains.</p></div></section>',
-          hero=(t, 'All About The Music Hub CIC'))
+# ---------------- Privacy and legal ----------------
+legal_css = '<style>.legal-doc{max-width:760px}.legal-doc h2{font-size:26px;margin-top:1.6em}.legal-doc ul{padding-left:1.2em}.legal-doc li{margin:.3em 0}</style>'
+privacy = f'''<section>{legal_css}<div class="wrap legal-doc">
+<p class="lead">This notice explains what personal information All About The Music Hub CIC collects through this website, why, and what your rights are. Last updated 18 December 2026.</p>
+<h2>Who we are</h2>
+<p>All About The Music Hub CIC (company no. 16560445) is responsible for your information. Contact us at <a href="mailto:{EMAIL}">{EMAIL}</a> or {PHONE}.</p>
+<h2>What we collect and why</h2>
+<ul>
+<li><b>Mailing list.</b> If you sign up, we collect your name, email address and how you describe yourself (for example, parent or teacher), so we can send you news about events, lessons and projects. We only add you once you confirm by email, and we rely on your consent. You can unsubscribe at any time using the link in every email.</li>
+<li><b>Volunteer sign-ups.</b> If you offer to volunteer, we collect your name, email, phone number (optional), how you would like to help and your availability, so we can contact you about volunteering. We rely on your consent.</li>
+<li><b>Enquiries.</b> The enquiry form opens your own email program, so we receive only what you choose to send us. We use it to reply to you. If you tick the box to keep updated, your name, email, phone and role are also added to our mailing list as above.</li>
+<li><b>Donations and tickets.</b> Donations are handled by SumUp, and tickets by Shopify or Eventbrite. They process your payment details under their own privacy policies. We receive only what we need to record your donation or booking.</li>
+</ul>
+<h2>Who we share it with</h2>
+<p>We never sell your information. Our mailing list and volunteer forms are run by MailerLite, which stores the data on our behalf. Our website host keeps standard server logs (such as IP address, browser type and time of visit) for security. Our pages load fonts from Google Fonts, which means your browser connects to Google. We only share information otherwise where the law requires it.</p>
+<h2>Cookies</h2>
+<p>This website does not use analytics or advertising cookies. Links to Instagram, Facebook, WhatsApp and TikTok take you to those services, whose own policies then apply.</p>
+<h2>How long we keep it</h2>
+<p>We keep mailing list and volunteer details until you unsubscribe or ask us to delete them. We keep enquiry emails for as long as we need them to deal with your enquiry, and donation records as long as the law requires.</p>
+<h2>Your rights</h2>
+<p>You can ask to see, correct or delete the information we hold about you, object to how we use it, or withdraw your consent at any time. Email <a href="mailto:{EMAIL}">{EMAIL}</a>. If you are unhappy with how we have handled your information, you can complain to the Information Commissioner's Office at <a href="https://ico.org.uk">ico.org.uk</a>.</p>
+</div></section>'''
+write('privacy.html', 'Privacy policy', 'Privacy policy page for a community music hub website, explaining what personal information is collected through its forms, why, who it is shared with and the visitor\'s rights.',
+      privacy, hero=('Privacy policy', 'How we look after your information.'))
+legal = f'''<section>{legal_css}<div class="wrap legal-doc">
+<h2>Website owner</h2>
+<p>All About The Music Hub CIC<br>A community interest company registered in the UK, company no. 16560445<br>Birmingham</p>
+<p>Responsible for content: Sat Ubhi</p>
+<h2>Contact</h2>
+<p>Email: <a href="mailto:{EMAIL}">{EMAIL}</a><br>Phone: {PHONE}</p>
+<h2>Content and links</h2>
+<p>We take care to keep the information on this website accurate and up to date, but event details can change. Please check with us before travelling. We are not responsible for the content of external websites we link to.</p>
+<p>Text, images and logos on this website belong to All About The Music Hub CIC or the artists and photographers credited, and may not be reused without permission.</p>
+</div></section>'''
+write('legal-notice.html', 'Legal notice', 'Legal notice page for a community music hub website with company details, contact information and a note on content and external links.',
+      legal, hero=('Legal notice', 'All About The Music Hub CIC'))
+
 print('built', sorted(p.name for p in OUT.glob('*.html')))
 
 # ---------------- Old SiteHub addresses -> new pages (GitHub Pages has no server redirects) ----------------
 OLD = {'what-s-on': 'whats-on.html', 'services': 'services.html', 'about': 'about.html',
        'christmas-baskets': 'community.html', 'privacy': 'privacy.html', 'legal-notice': 'legal-notice.html',
-       'events-item': 'whats-on.html'}
+       'events-item': 'whats-on.html', 'contact': 'contact.html',
+       'celebrating-sikh-music-2025': 'whats-on.html', 'tribute-nightingale-of-india': 'whats-on.html'}
+for slug in ['an-evening-of-indian-classical-music', 'an-evening-of-qawwali-with-the-warsi-brothers', 'bollywood-classics-concert',
+             'golden-moments-english-culture-event', 'golden-moments-indian-culture-event', 'melody-and-mindfulness',
+             'podcast-ustad-sukhvinder-singh-pinky', 'symphony-of-colours', 'the-soul-of-music-rhythm-and-beat',
+             'tribute-concert-lata-mangeshkar-leicester', 'tribute-concert-lata-mangeshkar']:
+    OLD['events-item/' + slug] = 'whats-on.html'
 for old, new in OLD.items():
     d = OUT / old
-    d.mkdir(exist_ok=True)
+    d.mkdir(parents=True, exist_ok=True)
+    up = '../' * (old.count('/') + 1)
     (d / 'index.html').write_text(
         f'<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><title>Moved</title>'
-        f'<link rel="canonical" href="../{new}"><meta http-equiv="refresh" content="0; url=../{new}"></head>'
-        f'<body><p>This page has moved: <a href="../{new}">continue</a>.</p></body></html>', encoding='utf-8')
+        f'<link rel="canonical" href="{up}{new}"><meta http-equiv="refresh" content="0; url={up}{new}"></head>'
+        f'<body><p>This page has moved: <a href="{up}{new}">continue</a>.</p></body></html>', encoding='utf-8')
 print('redirects', sorted(OLD))
