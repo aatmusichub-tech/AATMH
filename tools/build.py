@@ -123,7 +123,7 @@ home = f'''<section class="deep hero"><style>
 .nums b{{display:block;font:800 clamp(28px,4vw,40px) Montserrat,sans-serif;color:var(--redk)}}.nums span{{font-size:14px;color:var(--soft)}}</style>
 <div class="wrap ap"><div><h2>Thank you! Every basket delivered</h2>
 <p>Our Christmas Baskets Appeal 2026 reached its £1,200 target, and all 60 baskets have now been delivered to children at local nurseries. Thank you to everyone who donated, came to our fundraising night, packed and delivered. We've been doing this since 2011, and your support keeps it going.</p>
-<div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="community.html#baskets">See the appeal</a></div></div>
+<div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="community.html#baskets-video">Watch the video</a><a class="btn ghost" href="community.html#baskets">See the appeal</a></div></div>
 <div class="nums"><div><b>60</b><span>baskets delivered</span></div><div><b>£1,200</b><span>target reached</span></div><div><b>2011</b><span>running since</span></div></div></div></section>
 
 <section><style>.why{{display:grid;gap:36px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}}
@@ -202,7 +202,14 @@ community = f'''<section id="baskets"><style>.cm{{display:grid;gap:36px;grid-tem
 <div><b>4 Dec</b><span>Deadline for nurseries to tell us about children in need</span></div>
 <div><b>10 Dec</b><span>Bollywood Classics fundraising night at OMNOM, Birmingham</span></div>
 <div><b>w/c 14 Dec</b><span>All 60 baskets delivered to nurseries</span></div></div>
-<p>Know a nursery that could use support next year? Ask them to <a href="contact.html">get in touch</a>.</p></div></div></section>
+<p>Know a nursery that could use support next year? Ask them to <a href="contact.html">get in touch</a>.</p></div></div>
+<div class="wrap" id="baskets-video" style="margin-top:48px;scroll-margin-top:100px"><style>.vid{{display:grid;gap:32px;grid-template-columns:minmax(0,1fr) minmax(0,340px);align-items:center}}
+.vid blockquote{{margin:0 auto!important;max-width:340px!important;min-width:280px!important}}@media(max-width:760px){{.vid{{grid-template-columns:1fr}}}}</style>
+<div class="vid"><div><h2>Watch: the baskets on their way</h2>
+<p>See this year's appeal come together, from packing to delivery. Thank you to everyone who made it happen.</p>
+<a class="btn ghost" href="https://www.tiktok.com/@allaboutthemusichub/video/7719843943189400854">Watch on TikTok</a></div>
+<blockquote class="tiktok-embed" cite="https://www.tiktok.com/@allaboutthemusichub/video/7719843943189400854" data-video-id="7719843943189400854"><section><a href="https://www.tiktok.com/@allaboutthemusichub/video/7719843943189400854">Christmas Baskets Appeal 2026 on TikTok</a></section></blockquote></div></div>
+<script async src="https://www.tiktok.com/embed.js"></script></section>
 
 <section class="band"><div class="wrap grid">
 <div class="card"><h3>Melody &amp; Mindfulness</h3><p>A series of evenings combining bhajans and guided meditation. The first was held at OMNOM Birmingham in April 2026.</p><a href="whats-on.html">See what's on</a></div>
@@ -287,7 +294,7 @@ privacy = f'''<section>{legal_css}<div class="wrap legal-doc">
 <h2>Who we share it with</h2>
 <p>We never sell your information. Our mailing list and volunteer forms are run by MailerLite, which stores the data on our behalf. Our website host keeps standard server logs (such as IP address, browser type and time of visit) for security. Our pages load fonts from Google Fonts, which means your browser connects to Google. We only share information otherwise where the law requires it.</p>
 <h2>Cookies</h2>
-<p>This website does not use analytics or advertising cookies. Links to Instagram, Facebook, WhatsApp and TikTok take you to those services, whose own policies then apply.</p>
+<p>This website does not use analytics or advertising cookies. Some pages show videos from TikTok, which loads them from its own servers and may set its own cookies under its privacy policy. Links to Instagram, Facebook, WhatsApp and TikTok take you to those services, whose own policies then apply.</p>
 <h2>How long we keep it</h2>
 <p>We keep mailing list and volunteer details until you unsubscribe or ask us to delete them. We keep enquiry emails for as long as we need them to deal with your enquiry, and donation records as long as the law requires.</p>
 <h2>Your rights</h2>
