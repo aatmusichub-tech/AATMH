@@ -142,7 +142,7 @@ write('index.html', 'Home',
 past = [
     ('10 Dec 2026', 'Bollywood Classics fundraising night', 'OMNOM, Birmingham', 'A concert celebrating the legendary sisters Lata Ji and Asha Ji, raising money for our Christmas Baskets Appeal.'),
     ('29 May 2026', 'Lata Mangeshkar unplugged tribute concert', 'Palmer Tomkinson Centre, Leicester', 'An unplugged tribute to the legendary singer. Tickets were from £15.'),
-    ('30 Apr 2026', 'Melody & Mindfulness', 'OMNOM, Birmingham, 7pm', 'The first night in our series of bhajans and guided meditation, with a restaurant discount for everyone who came.'),
+    ('30 Apr 2026', 'Melody & Mindfulness pilot', 'OMNOM, Birmingham, 7pm', 'Our pilot evening of bhajans and guided meditation, with Pawanjit Kaur Ubhi (vocals), Jasjit Singh (tabla) and Dr Monaa Khurana (meditation).'),
 ]
 whats = f'''<section><style>.ev{{display:grid;gap:0}}.ev article{{display:grid;grid-template-columns:150px minmax(0,1fr);gap:24px;padding:26px 0;border-bottom:1px solid var(--line)}}
 .ev time{{font:800 20px Montserrat,sans-serif;color:var(--redk)}}.ev h3{{margin-bottom:4px}}.ev .where{{color:var(--soft);font-weight:700;margin-bottom:8px}}
@@ -286,6 +286,11 @@ mm_aims = [
     ('Collaborate locally', 'Working with venues, practitioners, community groups and volunteers to create something none of us could do alone.'),
     ('Give back together', 'Growing a group that goes on to walks, outings and charity events, helping others through music and wellness.'),
 ]
+mm_team = [
+    ('pawanjit-kaur-ubhi.jpg', 'Pawanjit Kaur Ubhi', 'Vocalist', 'Trained in North Indian classical music under Ustad Harbhajan Singh, Pawanjit specialises in Gurbani Kirtan in traditional ragas. She has performed alongside maestros including Ustad Amjad Ali Khan and Pandit Rajan and Sajan Mishra, and teaches classical Gurbani Kirtan to students of all ages.'),
+    ('monaa-khurana.jpg', 'Dr Monaa Khurana', 'Meditation instructor', 'A naturopath, mindful meditation teacher and life transformation coach, Dr Monaa leads the award-winning Purple Mind Community Service, which offers accessible mental and emotional support. Her work has been recognised at the House of Commons and by the Consulate General of India, earning the Excellence Award in Mental Health and Best Social Enterprise 2025.'),
+    ('jasjit-singh.jpg', 'Jasjit Singh', 'Tabla', 'A British-born, classically trained tabla player from Birmingham, Jasjit studied under Shri Dalbir Singh Rattan and Ustad Sukhvinder Singh "Pinky". He has accompanied world-class musicians, recently performed for the Commonwealth Symphony, and teaches across the West Midlands with StringBeats.'),
+]
 mm_interests = ['Coming to sessions', 'Performing as an artist', 'Leading yoga, breathwork or mindfulness', 'Volunteering', 'Partnering with us or hosting a session']
 mm = f'''<section><style>.mmnext{{display:grid;grid-template-columns:200px minmax(0,1fr);background:var(--deep);color:#f4f0f0;border-radius:24px;overflow:hidden}}
 .mmnext .date{{background:#c8282e;color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:28px;text-align:center;font-family:Montserrat,sans-serif}}
@@ -303,17 +308,28 @@ mm = f'''<section><style>.mmnext{{display:grid;grid-template-columns:200px minma
 
 <div class="intro"><div><h2>Music and mindfulness, together</h2>
 <p class="lead">Melody &amp; Mindfulness brings live music, yoga, breathing techniques and mindfulness together in one relaxed, welcoming session.</p>
-<p>Our pilot session at OMNOM Birmingham in April 2026 was really well received, so we're making it a regular part of community life. We're planning sessions at least twice a month in Birmingham, and expanding into Sandwell, with dates and venues to be confirmed.</p>
+<p>Our <a href="#pilot">pilot session</a> at OMNOM Birmingham in April 2026 was really well received, so we're making it a regular part of community life. We're planning sessions at least twice a month in Birmingham, and expanding into Sandwell, with dates and venues to be confirmed.</p>
 <p>Tickets are kept low-cost so that everyone can take part.</p></div>
 <div><h3>How a session works</h3><div class="steps">
 <div><b>Part 1</b><span><strong>Music.</strong> A live performance from local and emerging artists.</span></div>
 <div><b>Part 2</b><span><strong>Mindfulness.</strong> Yoga, breathing techniques and guided mindfulness led by experienced practitioners. Join in, or simply sit back and listen.</span></div>
 <div><b>After</b><span><strong>Tea and a chat.</strong> Time to meet people, make new friends and connect.</span></div></div></div></div></div></section>
 
-<section class="band"><div class="wrap"><h2>Who it's for</h2><p class="lead">Everyone is welcome, whether you want to unwind, perform, share your practice or help out.</p>
+<section class="band" id="pilot"><style>.pilot{{display:grid;gap:40px;grid-template-columns:minmax(0,300px) minmax(0,1fr);align-items:start}}.pilot img.poster{{width:100%;height:auto;border-radius:16px;display:block}}
+.team{{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));margin-top:48px}}.team .card{{padding:0;overflow:hidden}}.team img{{width:100%;aspect-ratio:1;object-fit:cover;display:block}}.team .card div{{padding:22px}}.team .role{{color:var(--redk);font-weight:700;margin:-4px 0 10px}}.team p{{font-size:16px}}
+@media(max-width:760px){{.pilot{{grid-template-columns:1fr}}.pilot img.poster{{max-width:300px}}}}</style>
+<div class="wrap"><div class="pilot"><img class="poster" src="img/mm/pilot-poster.jpg" alt="Poster for Melody and Mindfulness: Bhajans and Guided Meditation, Thursday 30 April 2026 at OMNOM Birmingham" width="400" height="560" loading="lazy">
+<div><h2>Where it started: our pilot session</h2>
+<p class="lead">On Thursday 30 April 2026 we held our first Melody &amp; Mindfulness evening at OMNOM Birmingham: an hour of bhajans followed by guided meditation.</p>
+<p>The evening opened with devotional singing and communal chanting, then moved through a few moments of quiet reflection into a guided meditation focused on breath and mindfulness. It was open to everyone, whatever their experience or background, with yoga mats welcome and chairs for anyone who preferred them. Tickets were £10.</p>
+<p>It was the first step in our commitment to building music into a dedicated health and wellbeing programme, and the response was so positive that we're now making it a regular series, bringing in more artists, yoga and breathwork practitioners as it grows.</p></div></div>
+<h3 style="margin-top:48px">The pilot team</h3>
+<div class="team" style="margin-top:16px">{''.join(f'<div class="card"><img src="img/mm/{img}" alt="{n}" width="420" height="420" loading="lazy"><div><h3>{n}</h3><p class="role">{r}</p><p>{b}</p></div></div>' for img, n, r, b in mm_team)}</div></div></section>
+
+<section><div class="wrap"><h2>Who it's for</h2><p class="lead">Everyone is welcome, whether you want to unwind, perform, share your practice or help out.</p>
 <div class="grid">{''.join(f'<div class="card"><h3>{t}</h3><p>{d}</p></div>' for t, d in mm_who)}</div></div></section>
 
-<section><style>.aims{{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}}.aims div{{border-left:5px solid var(--red);padding:6px 0 6px 18px}}.aims h3{{margin-bottom:6px}}.aims p{{margin:0;color:var(--soft)}}</style>
+<section class="band"><style>.aims{{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}}.aims div{{border-left:5px solid var(--red);padding:6px 0 6px 18px}}.aims h3{{margin-bottom:6px}}.aims p{{margin:0;color:var(--soft)}}</style>
 <div class="wrap"><h2>More than a session</h2>
 <p class="lead">We want Melody &amp; Mindfulness to grow into a community. Regulars will be able to join outings, walks, group activities and charity events, and volunteers can help shape what happens next.</p>
 <div class="aims" style="margin-top:32px">{''.join(f'<div><h3>{t}</h3><p>{d}</p></div>' for t, d in mm_aims)}</div></div></section>
