@@ -10,7 +10,7 @@ SOCIAL = [('Instagram', 'https://www.instagram.com/all.about.themusic/'),
           ('Facebook', 'https://www.facebook.com/share/14E6sHYgK5q/'),
           ('WhatsApp channel', 'https://whatsapp.com/channel/0029VbAQcsL5K3zdomLcnS1w'),
           ('TikTok', 'https://www.tiktok.com/@allaboutthemusichub')]
-NAV = [('index.html', 'Home'), ('whats-on.html', "What's on"), ('services.html', 'Services'), ('melody-and-mindfulness.html', 'Melody & Mindfulness'),
+NAV = [('index.html', 'Home'), ('whats-on.html', "What's on"), ('concerts.html', 'Concerts'), ('services.html', 'Services'), ('melody-and-mindfulness.html', 'Melody & Mindfulness'),
        ('community.html', 'Community'), ('about.html', 'About'), ('contact.html', 'Contact')]
 ROLES = ['Student / learner', 'Parent or carer', 'Music tutor / teacher', 'Music practitioner',
          'School or organisation', 'Community group', 'Supporter / volunteer', 'Other']
@@ -140,9 +140,14 @@ write('index.html', 'Home',
 
 # ---------------- What's on ----------------
 past = [
-    ('10 Dec 2026', 'Bollywood Classics fundraising night', 'OMNOM, Birmingham', 'A concert celebrating the legendary sisters Lata Ji and Asha Ji, raising money for our Christmas Baskets Appeal.'),
-    ('29 May 2026', 'Lata Mangeshkar unplugged tribute concert', 'Palmer Tomkinson Centre, Leicester', 'An unplugged tribute to the legendary singer. Tickets were from £15.'),
-    ('30 Apr 2026', 'Melody & Mindfulness pilot', 'OMNOM, Birmingham, 7pm', 'Our pilot evening of bhajans and guided meditation, with Pawanjit Kaur Ubhi (vocals), Jasjit Singh (tabla) and Dr Monaa Khurana (meditation).'),
+    ('10 Dec 2026', 'Bollywood Classics', 'OMNOM, Birmingham', 'Songs of Lata Ji and Asha Ji, raising money for our Christmas Baskets Appeal. <a href="concerts.html#lata">More about the Lata series</a>'),
+    ('24 Oct 2026', 'An Evening of Indian Classical Music', 'OMNOM, Birmingham', 'A Hindustani vocal recital by Adrija Basu and Alick Sengupta with Harsh Tamhankar on tabla. <a href="concerts.html#classical">More</a>'),
+    ('29 May 2026', 'Tribute concert: Lata Mangeshkar', 'Palmer Tomkinson Centre, Leicester', 'Our Lata Mangeshkar tribute travelled to Leicester, with the front two zones sold out. <a href="concerts.html#lata">More</a>'),
+    ('30 Apr 2026', 'Melody & Mindfulness pilot', 'OMNOM, Birmingham', 'Bhajans and guided meditation with Pawanjit Kaur Ubhi, Jasjit Singh and Dr Monaa Khurana. <a href="melody-and-mindfulness.html#pilot">More</a>'),
+    ('17 Apr 2026', 'An Evening of Qawwali with the Warsi Brothers', 'Town Hall, West Bromwich', 'Traditional qawwali from one of its most revered families. <a href="concerts.html#qawwali">More</a>'),
+    ('13 Feb 2026', 'The Soul of Music: Rhythm and Beat', 'CBSO Centre, Birmingham', 'Indian classical masters on one stage, in collaboration with the CBSO Community Board. <a href="concerts.html#cbso">More</a>'),
+    ('6 Dec 2025', 'Tribute concert: Lata Mangeshkar', 'Hexagon Theatre, Midlands Arts Centre, Birmingham', 'The first concert in our Lata Mangeshkar series. <a href="concerts.html#lata">More</a>'),
+    ('8 Nov 2025', 'The Sound Exchange, episode 1', 'Sangat TV Studio, Birmingham', 'Live podcast recording with Ustad Sukhvinder Singh Pinky. <a href="concerts.html#sound-exchange">More</a>'),
 ]
 whats = f'''<section><style>.ev{{display:grid;gap:0}}.ev article{{display:grid;grid-template-columns:150px minmax(0,1fr);gap:24px;padding:26px 0;border-bottom:1px solid var(--line)}}
 .ev time{{font:800 20px Montserrat,sans-serif;color:var(--redk)}}.ev h3{{margin-bottom:4px}}.ev .where{{color:var(--soft);font-weight:700;margin-bottom:8px}}
@@ -273,6 +278,62 @@ about = f'''<section><style>.ab{{display:grid;gap:40px;grid-template-columns:rep
 write('about.html', 'About', "About page for a community music hub with its story and values, what makes it different a quote, and team member photos, plus a signup. Similar to a charity or community interest company about page.",
       about, hero=('About the Hub', 'Built to connect, inspire and empower through music.'))
 
+# ---------------- Concerts ----------------
+lata = [
+    ('6 Dec 2025', 'Tribute concert: Lata Mangeshkar', 'Hexagon Theatre, Midlands Arts Centre (MAC), Birmingham', 'Our first tribute to the Nightingale of India: her best-loved songs, from golden-era classics to romantic ballads, performed live with film visuals.', 'Priti Kaur (vocals), Sachine Sidhu (keyboards), Juggy Rehil (percussion), Pal Phull (guitar), hosted by Jagruti Duggal'),
+    ('29 May 2026', 'Tribute concert: Lata Mangeshkar (Leicester)', 'Palmer Tomkinson Centre, Cedars Academy, Leicester', 'The tribute travelled to Leicester, where the front two seating zones sold out.', 'Priti Kaur (vocals), Sagar Jilka (keyboards), Juggy Rehil (percussion), Pal Phull (guitar)'),
+    ('10 Dec 2026', 'Bollywood Classics', 'OMNOM, Birmingham', 'Back in Birmingham, celebrating the legendary sisters Lata Mangeshkar and Asha Bhosle, and raising money for our Christmas Baskets Appeal.', 'Priti Kaur (vocals), Juggy Rehil (percussion)'),
+]
+cbso_artists = [('Ustad Sukhvinder Singh Pinky', 'Tabla'), ('Jasdeep Singh Degun', 'Sitar'), ('Kaviraj Singh', 'Santoor'), ('Rekesh Chauhan BEM', 'Piano'),
+                ('Maiher Singh Virk', 'Tabla'), ('Pawanjit Kaur Ubhi', 'Vocals'), ('Satwinder Pal Singh', 'Sarangi')]
+concerts = f'''<section><style>.stats{{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));margin-top:28px}}.stats div{{background:var(--band);border-radius:16px;padding:22px}}
+.stats b{{display:block;font:800 clamp(30px,4vw,44px) Montserrat,sans-serif;color:var(--redk);line-height:1.1}}.stats span{{color:var(--soft);font-weight:700}}
+.cx{{display:grid;gap:40px;grid-template-columns:minmax(0,340px) minmax(0,1fr);align-items:start}}.cx img{{width:100%;height:auto;border-radius:16px;display:block}}
+.cx .kicker{{color:var(--redk);font:800 16px Montserrat,sans-serif;margin-bottom:6px}}.who{{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0;padding:0;list-style:none}}.who li{{background:var(--band);border-radius:999px;padding:8px 14px;font-size:15px}}.who b{{font-weight:700}}
+.band .who li{{background:var(--bg)}}section[id]{{scroll-margin-top:80px}}
+.tl{{display:grid;gap:0;margin-top:8px}}.tl article{{display:grid;grid-template-columns:130px minmax(0,1fr);gap:20px;padding:20px 0;border-bottom:1px solid var(--line)}}.tl time{{font:800 18px Montserrat,sans-serif;color:var(--redk)}}.tl h3{{margin-bottom:2px}}.tl .where{{color:var(--soft);font-weight:700;margin-bottom:6px}}.tl .cast{{font-size:15px;color:var(--soft);margin:6px 0 0}}
+@media(max-width:760px){{.cx{{grid-template-columns:1fr}}.cx img{{max-width:340px}}.tl article{{grid-template-columns:1fr;gap:4px}}}}</style>
+<div class="wrap"><h2>Keeping our musical heritage alive</h2>
+<p class="lead">Our concerts recognise and preserve the music that shaped generations: film songs, Hindustani classical, qawwali and devotional traditions, performed live by established masters and rising artists.</p>
+<p>Every concert is a chance for audiences to hear these traditions up close, for musicians to share what their teachers passed to them, and for our community to come together.</p>
+<div class="stats"><div><b>6</b><span>concerts since December 2025</span></div><div><b>3</b><span>towns and cities: Birmingham, Leicester and West Bromwich</span></div><div><b>20+</b><span>artists on our stages</span></div><div><b>1</b><span>live podcast series launched</span></div></div></div></section>
+
+<section class="band" id="lata"><div class="wrap cx"><img src="img/concerts/bollywood-classics-2026.jpg" alt="Poster for Bollywood Classics, 10 December 2026 at OMNOM Birmingham" width="560" height="560" loading="lazy">
+<div><div class="kicker">Concert series</div><h2>Remembering Lata Mangeshkar</h2>
+<p>Lata Mangeshkar, the Nightingale of India, recorded thousands of songs across more than seven decades and gave voice to generations of Indian cinema. Our tribute series celebrates her songs, and those of her sister Asha Bhosle, with live musicians, film visuals and a lot of nostalgia.</p>
+<div class="tl">{''.join(f'<article><time>{d}</time><div><h3>{t}</h3><div class="where">{w}</div><p style="margin:0">{x}</p><p class="cast">{c}</p></div></article>' for d, t, w, x, c in lata)}</div></div></div></section>
+
+<section id="cbso"><div class="wrap cx"><img src="img/concerts/soul-of-music-2026.jpg" alt="Poster for The Soul of Music: Rhythm and Beat, Friday 13 February 2026" width="560" height="779" loading="lazy">
+<div><div class="kicker">In collaboration with the CBSO Community Board</div><h2>The Soul of Music: Rhythm and Beat</h2>
+<p class="where" style="color:var(--soft);font-weight:700">Friday 13 February 2026 · CBSO Centre, Berkley Street, Birmingham</p>
+<p>A tribute to the legends of Indian classical music, bringing a star ensemble of master musicians together on one stage for the first time. The evening moved from meditative alap to electrifying rhythm, through a sitar and santoor duet, vocals, a jori solo and a tabla solo, ending in a final tihai.</p>
+<p>It was built around the guru–shishya parampara, the bond between teacher and student that carries this music from one generation to the next. Presented with the CBSO Community Board, it brought a rare cultural experience to the wider community.</p>
+<ul class="who">{''.join(f'<li><b>{n}</b> · {r}</li>' for n, r in cbso_artists)}</ul></div></div></section>
+
+<section class="band" id="classical"><div class="wrap cx"><img src="img/concerts/indian-classical-2026.jpg" alt="Poster for An Evening of Indian Classical Music, Saturday 24 October 2026 at OMNOM Birmingham" width="400" height="560" loading="lazy">
+<div><div class="kicker">Hindustani classical</div><h2>An Evening of Indian Classical Music</h2>
+<p class="where" style="color:var(--soft);font-weight:700">Saturday 24 October 2026 · OMNOM Birmingham</p>
+<p>We welcomed three acclaimed artists from India, presented by Yogams on their autumn 2026 tour, for an intimate evening of the Jaipur-Gwalior vocal tradition in duet and solo, with tabla.</p>
+<ul class="who"><li><b>Adrija Basu</b> · Vocals</li><li><b>Alick Sengupta</b> · Vocals</li><li><b>Harsh Tamhankar</b> · Tabla</li></ul>
+<p style="margin-top:16px">Adrija trained first with her grandfather, Sangeet Acharya Ramkrishna Basu of the Indore gharana, and has won awards including the Yuva Ratna Puraskar. Alick studied under Padmashri Pandit Ulhas Kashalkar at ITC Sangeet Research Academy and tours Europe every year. Harsh, from Pune, trained under Taalyogi Pt. Suresh Talwalkar.</p></div></div></section>
+
+<section id="qawwali"><div class="wrap cx"><img src="img/concerts/qawwali-2026.jpg" alt="Poster for An Evening of Qawwali with the Warsi Brothers, Friday 17 April 2026" width="400" height="560" loading="lazy">
+<div><div class="kicker">Sufi devotional music</div><h2>An Evening of Qawwali with the Warsi Brothers</h2>
+<p class="where" style="color:var(--soft);font-weight:700">Friday 17 April 2026 · Town Hall, West Bromwich</p>
+<p>The Warsi Brothers, Nazeer Ahmed Khan Warsi and Naseer Ahmed Khan Warsi of Hyderabad, carry a qawwali lineage of more than seven centuries that traces back to the poet-saint Hazrat Amir Khusrau. Trained by their grandfather, Padma Shri Aziz Ahmed Khan Warsi, they were honoured at the Aga Khan Music Awards in 2025.</p>
+<p>Their concert presented qawwali in its classical form, with soaring vocals, harmonium, tabla, dholak and chorus, as a seated listening evening open to everyone, whatever their faith or familiarity with the music.</p></div></div></section>
+
+<section class="deep" id="sound-exchange"><style>.sx{{display:grid;gap:36px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}}.sx .ep{{background:#3a3535;border-radius:20px;padding:28px}}.sx .ep b{{color:#ff8a8a;font-family:Montserrat,sans-serif}}.sx h3{{color:#fff}}
+@media(max-width:760px){{.sx{{grid-template-columns:1fr}}}}</style>
+<div class="wrap sx"><div><div style="color:#ff8a8a;font:800 16px Montserrat,sans-serif;margin-bottom:6px">Live podcast</div><h2>The Sound Exchange</h2>
+<p>A live podcast series celebrating music artists and the stories behind their sound. Each episode is recorded in front of an audience, with conversation, live demonstrations, and time afterwards for refreshments and networking.</p>
+<p>More episodes are on the way. Sign up below to hear about the next recording.</p></div>
+<div class="ep"><b>Episode 1 · Saturday 8 November 2025</b><h3 style="margin-top:8px">In conversation with Ustad Sukhvinder Singh Pinky</h3>
+<p>Our first live recording, at Sangat TV Studio in Birmingham, featured the world-renowned tabla virtuoso, with live tabla demonstrations. Hosted by Pawanjit Ubhi.</p></div></div></section>
+{signup('Hear about our next concert', 'Be first to know about new concerts, podcast recordings and tickets.')}'''
+write('concerts.html', 'Concerts', 'Concerts page for a community music hub celebrating musical heritage: a Lata Mangeshkar tribute series, a collaboration with the CBSO Community Board, Indian classical and qawwali concerts, and a live podcast series, with posters, dates, venues and artists. Similar to an arts organisation past events page.',
+      concerts, hero=('Concerts', 'Celebrating and preserving our musical heritage, live on stage.'))
+
 # ---------------- Melody & Mindfulness ----------------
 MM_FORM = '207194700914886140'
 mm_who = [
@@ -320,7 +381,7 @@ mm = f'''<section class="deep mmhero"><style>.mmhero{{padding:56px 0}}.mmhero .w
 <div class="wrap"><h2>Next session</h2>
 <article class="mmnext"><div class="date"><b>25</b><span>April 2027</span></div><div class="body">
 <div class="kicker">Sunday · OMNOM Birmingham wellbeing space</div><h2>Bansuri and mindfulness with Jason Kalidas</h2>
-<p>Jason Kalidas, the bansuri (bamboo flute) player from our Symphony of Colours concert, leads this session. He opens with live flute music, then closes with a guided mindfulness session. Jason is an experienced musician and mindfulness practitioner.</p>
+<p>Jason Kalidas, the bansuri (bamboo flute) player from our Symphony of Colours concert, leads this session. He opens with live flute music, then closes with a guided mindfulness session. Jason is an experienced musician and mindfulness practitioner who has worked on projects with organisations such as Darbar.</p>
 <dl><dt>When</dt><dd>Sunday 25 April 2027, time to be confirmed</dd><dt>Where</dt><dd>The wellbeing space at OMNOM Birmingham, 2 Fleet St, Birmingham B3 1JH</dd><dt>Tickets</dt><dd>Low-cost tickets, price to be confirmed</dd></dl>
 <a class="btn" href="#mm-signup">Get session updates</a></div></article>
 
@@ -441,12 +502,15 @@ print('built', sorted(p.name for p in OUT.glob('*.html')))
 OLD = {'what-s-on': 'whats-on.html', 'services': 'services.html', 'about': 'about.html',
        'christmas-baskets': 'community.html', 'privacy': 'privacy.html', 'legal-notice': 'legal-notice.html',
        'events-item': 'whats-on.html', 'contact': 'contact.html',
-       'celebrating-sikh-music-2025': 'whats-on.html', 'tribute-nightingale-of-india': 'whats-on.html'}
+       'celebrating-sikh-music-2025': 'whats-on.html', 'tribute-nightingale-of-india': 'concerts.html#lata'}
 for slug in ['an-evening-of-indian-classical-music', 'an-evening-of-qawwali-with-the-warsi-brothers', 'bollywood-classics-concert',
              'golden-moments-english-culture-event', 'golden-moments-indian-culture-event', 'melody-and-mindfulness',
              'podcast-ustad-sukhvinder-singh-pinky', 'symphony-of-colours', 'the-soul-of-music-rhythm-and-beat',
              'tribute-concert-lata-mangeshkar-leicester', 'tribute-concert-lata-mangeshkar']:
-    OLD['events-item/' + slug] = 'melody-and-mindfulness.html' if slug == 'melody-and-mindfulness' else 'whats-on.html'
+    OLD['events-item/' + slug] = {'melody-and-mindfulness': 'melody-and-mindfulness.html', 'bollywood-classics-concert': 'concerts.html#lata',
+        'tribute-concert-lata-mangeshkar': 'concerts.html#lata', 'tribute-concert-lata-mangeshkar-leicester': 'concerts.html#lata',
+        'the-soul-of-music-rhythm-and-beat': 'concerts.html#cbso', 'an-evening-of-indian-classical-music': 'concerts.html#classical',
+        'an-evening-of-qawwali-with-the-warsi-brothers': 'concerts.html#qawwali', 'podcast-ustad-sukhvinder-singh-pinky': 'concerts.html#sound-exchange'}.get(slug, 'whats-on.html')
 for old, new in OLD.items():
     d = OUT / old
     d.mkdir(parents=True, exist_ok=True)
