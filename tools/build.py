@@ -10,8 +10,8 @@ SOCIAL = [('Instagram', 'https://www.instagram.com/all.about.themusic/'),
           ('Facebook', 'https://www.facebook.com/share/14E6sHYgK5q/'),
           ('WhatsApp channel', 'https://whatsapp.com/channel/0029VbAQcsL5K3zdomLcnS1w'),
           ('TikTok', 'https://www.tiktok.com/@allaboutthemusichub')]
-NAV = [('index.html', 'Home'), ('whats-on.html', "What's on"), ('concerts.html', 'Concerts'), ('services.html', 'Services'), ('melody-and-mindfulness.html', 'Melody & Mindfulness'),
-       ('community.html', 'Community'), ('about.html', 'About'), ('contact.html', 'Contact')]
+NAV = [('index.html', 'Home'), ('whats-on.html', "What's on"), ('sound-exchange.html', 'Sound Exchange'), ('melody-and-mindfulness.html', 'Melody & Mindfulness'), ('concerts.html', 'Concerts'),
+       ('services.html', 'Services'), ('community.html', 'Community'), ('about.html', 'About'), ('contact.html', 'Contact')]
 ROLES = ['Student / learner', 'Parent or carer', 'Music tutor / teacher', 'Music practitioner',
          'School or organisation', 'Community group', 'Supporter / volunteer', 'Other']
 
@@ -118,7 +118,16 @@ home = f'''<section class="deep hero"><style>
 <div class="wrap"><h2>Three ways to be part of it</h2><p class="lead">We believe everyone should have the chance to experience music, whether that's learning an instrument, performing or joining a musical community.</p>
 <div class="grid pil">{''.join(f'<div class="card"><h3>{t}</h3><p>{d}</p><a href="services.html#{t.lower()}">More about {t.lower()}ing</a></div>' for t, d in pillars)}</div></div></section>
 
-<section class="band"><style>.ap{{display:grid;gap:36px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));align-items:center}}
+<section class="band"><style>.acts{{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}}.acts a{{display:block;text-decoration:none;color:inherit;background:var(--bg);border-radius:18px;padding:26px;border:1px solid var(--line)}}.acts a:hover{{border-color:var(--red)}}.acts .k{{color:var(--redk);font:800 14px Montserrat,sans-serif;margin-bottom:6px}}.acts h3{{margin-bottom:8px}}.acts p{{margin:0;color:var(--soft)}}</style>
+<div class="wrap"><h2>Our activities</h2><p class="lead">From live podcasts to wellbeing sessions and heritage concerts, here's what we do.</p>
+<div class="acts" style="margin-top:24px">
+<a href="sound-exchange.html"><div class="k">Live podcast</div><h3>The Sound Exchange</h3><p>Conversations with artists about the stories behind their sound, recorded live.</p></a>
+<a href="melody-and-mindfulness.html"><div class="k">Music and wellbeing</div><h3>Melody &amp; Mindfulness</h3><p>Live music, yoga, breathing and mindfulness in one relaxed session.</p></a>
+<a href="concerts.html#tributes"><div class="k">Concerts</div><h3>Tribute concerts</h3><p>Our Lata Mangeshkar series and our collaboration with the CBSO Community Board.</p></a>
+<a href="concerts.html#genres"><div class="k">Concerts</div><h3>Different genres</h3><p>Qawwali with the Warsi Brothers and an evening of Hindustani classical music.</p></a>
+</div></div></section>
+
+<section><style>.ap{{display:grid;gap:36px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));align-items:center}}
 .nums{{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}}.nums div{{background:var(--bg);border-radius:16px;padding:20px 14px;text-align:center}}
 .nums b{{display:block;font:800 clamp(28px,4vw,40px) Montserrat,sans-serif;color:var(--redk)}}.nums span{{font-size:14px;color:var(--soft)}}</style>
 <div class="wrap ap"><div><h2>Thank you! 63 Christmas baskets delivered</h2>
@@ -147,7 +156,7 @@ past = [
     ('17 Apr 2026', 'An Evening of Qawwali with the Warsi Brothers', 'Town Hall, West Bromwich', 'Traditional qawwali from one of its most revered families. <a href="concerts.html#qawwali">More</a>'),
     ('13 Feb 2026', 'The Soul of Music: Rhythm and Beat', 'CBSO Centre, Birmingham', 'Indian classical masters on one stage, in collaboration with the CBSO Community Board. <a href="concerts.html#cbso">More</a>'),
     ('6 Dec 2025', 'Tribute concert: Lata Mangeshkar', 'Hexagon Theatre, Midlands Arts Centre, Birmingham', 'The first concert in our Lata Mangeshkar series. <a href="concerts.html#lata">More</a>'),
-    ('8 Nov 2025', 'The Sound Exchange, episode 1', 'Sangat TV Studio, Birmingham', 'Live podcast recording with Ustad Sukhvinder Singh Pinky. <a href="concerts.html#sound-exchange">More</a>'),
+    ('8 Nov 2025', 'The Sound Exchange, episode 1', 'Sangat TV Studio, Birmingham', 'Live podcast recording with Ustad Sukhvinder Singh Pinky. <a href="sound-exchange.html">More</a>'),
 ]
 whats = f'''<section><style>.ev{{display:grid;gap:0}}.ev article{{display:grid;grid-template-columns:150px minmax(0,1fr);gap:24px;padding:26px 0;border-bottom:1px solid var(--line)}}
 .ev time{{font:800 20px Montserrat,sans-serif;color:var(--redk)}}.ev h3{{margin-bottom:4px}}.ev .where{{color:var(--soft);font-weight:700;margin-bottom:8px}}
@@ -298,6 +307,7 @@ concerts = f'''<section><style>.stats{{display:grid;gap:16px;grid-template-colum
 <p>Every concert is a chance for audiences to hear these traditions up close, for musicians to share what their teachers passed to them, and for our community to come together.</p>
 <div class="stats"><div><b>6</b><span>concerts since December 2025</span></div><div><b>3</b><span>towns and cities: Birmingham, Leicester and West Bromwich</span></div><div><b>20+</b><span>artists on our stages</span></div><div><b>1</b><span>live podcast series launched</span></div></div></div></section>
 
+<section class="deep grouphead" id="tributes"><div class="wrap"><div style="color:#ff8a8a;font:800 16px Montserrat,sans-serif;margin-bottom:6px">Concerts</div><h2 style="color:#fff">Tribute concerts</h2><p style="color:#ddd6d6;max-width:68ch">Honouring the voices and masters who shaped Indian music, from our Lata Mangeshkar series to a collaboration with the CBSO Community Board.</p></div></section>
 <section class="band" id="lata"><div class="wrap cx"><img src="img/concerts/bollywood-classics-2026.jpg" alt="Poster for Bollywood Classics, 10 December 2026 at OMNOM Birmingham" width="560" height="560" loading="lazy">
 <div><div class="kicker">Concert series</div><h2>Remembering Lata Mangeshkar</h2>
 <p>Lata Mangeshkar, the Nightingale of India, recorded thousands of songs across more than seven decades and gave voice to generations of Indian cinema. Our tribute series celebrates her songs, and those of her sister Asha Bhosle, with live musicians, film visuals and a lot of nostalgia.</p>
@@ -310,29 +320,40 @@ concerts = f'''<section><style>.stats{{display:grid;gap:16px;grid-template-colum
 <p>It was built around the guru–shishya parampara, the bond between teacher and student that carries this music from one generation to the next. Presented with the CBSO Community Board, it brought a rare cultural experience to the wider community.</p>
 <ul class="who">{''.join(f'<li><b>{n}</b> · {r}</li>' for n, r in cbso_artists)}</ul></div></div></section>
 
-<section class="band" id="classical"><div class="wrap cx"><img src="img/concerts/indian-classical-2026.jpg" alt="Poster for An Evening of Indian Classical Music, Saturday 24 October 2026 at OMNOM Birmingham" width="400" height="560" loading="lazy">
+<section class="deep grouphead" id="genres"><div class="wrap"><div style="color:#ff8a8a;font:800 16px Montserrat,sans-serif;margin-bottom:6px">Concerts</div><h2 style="color:#fff">Different genres</h2><p style="color:#ddd6d6;max-width:68ch">Bringing traditions from across South Asia to local stages, from Sufi qawwali to Hindustani classical.</p></div></section>
+<section class="band" id="qawwali"><div class="wrap cx"><img src="img/concerts/qawwali-2026.jpg" alt="Poster for An Evening of Qawwali with the Warsi Brothers, Friday 17 April 2026" width="400" height="560" loading="lazy">
+<div><div class="kicker">Sufi devotional music</div><h2>An Evening of Qawwali with the Warsi Brothers</h2>
+<p class="where" style="color:var(--soft);font-weight:700">Friday 17 April 2026 · Town Hall, West Bromwich</p>
+<p>The Warsi Brothers, Nazeer Ahmed Khan Warsi and Naseer Ahmed Khan Warsi of Hyderabad, carry a qawwali lineage of more than seven centuries that traces back to the poet-saint Hazrat Amir Khusrau. Trained by their grandfather, Padma Shri Aziz Ahmed Khan Warsi, they were honoured at the Aga Khan Music Awards in 2025.</p>
+<p>Their concert presented qawwali in its classical form, with soaring vocals, harmonium, tabla, dholak and chorus, as a seated listening evening open to everyone, whatever their faith or familiarity with the music.</p></div></div></section>
+
+<section id="classical"><div class="wrap cx"><img src="img/concerts/indian-classical-2026.jpg" alt="Poster for An Evening of Indian Classical Music, Saturday 24 October 2026 at OMNOM Birmingham" width="400" height="560" loading="lazy">
 <div><div class="kicker">Hindustani classical</div><h2>An Evening of Indian Classical Music</h2>
 <p class="where" style="color:var(--soft);font-weight:700">Saturday 24 October 2026 · OMNOM Birmingham</p>
 <p>We welcomed three acclaimed artists from India, presented by Yogams on their autumn 2026 tour, for an intimate evening of the Jaipur-Gwalior vocal tradition in duet and solo, with tabla.</p>
 <ul class="who"><li><b>Adrija Basu</b> · Vocals</li><li><b>Alick Sengupta</b> · Vocals</li><li><b>Harsh Tamhankar</b> · Tabla</li></ul>
 <p style="margin-top:16px">Adrija trained first with her grandfather, Sangeet Acharya Ramkrishna Basu of the Indore gharana, and has won awards including the Yuva Ratna Puraskar. Alick studied under Padmashri Pandit Ulhas Kashalkar at ITC Sangeet Research Academy and tours Europe every year. Harsh, from Pune, trained under Taalyogi Pt. Suresh Talwalkar.</p></div></div></section>
 
-<section id="qawwali"><div class="wrap cx"><img src="img/concerts/qawwali-2026.jpg" alt="Poster for An Evening of Qawwali with the Warsi Brothers, Friday 17 April 2026" width="400" height="560" loading="lazy">
-<div><div class="kicker">Sufi devotional music</div><h2>An Evening of Qawwali with the Warsi Brothers</h2>
-<p class="where" style="color:var(--soft);font-weight:700">Friday 17 April 2026 · Town Hall, West Bromwich</p>
-<p>The Warsi Brothers, Nazeer Ahmed Khan Warsi and Naseer Ahmed Khan Warsi of Hyderabad, carry a qawwali lineage of more than seven centuries that traces back to the poet-saint Hazrat Amir Khusrau. Trained by their grandfather, Padma Shri Aziz Ahmed Khan Warsi, they were honoured at the Aga Khan Music Awards in 2025.</p>
-<p>Their concert presented qawwali in its classical form, with soaring vocals, harmonium, tabla, dholak and chorus, as a seated listening evening open to everyone, whatever their faith or familiarity with the music.</p></div></div></section>
+<section><div class="wrap"><div class="card" style="display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between;background:var(--band);border:0"><div><h2 style="margin:0">The Sound Exchange</h2><p style="margin:.4em 0 0">Our live podcast series, celebrating artists and the stories behind their sound.</p></div><a class="btn" href="sound-exchange.html">Visit The Sound Exchange</a></div></div></section>
+{signup('Hear about our next concert', 'Be first to know about new concerts, podcast recordings and tickets.')}'''
+write('concerts.html', 'Concerts', 'Concerts page for a community music hub celebrating musical heritage: a Lata Mangeshkar tribute series, a collaboration with the CBSO Community Board, Indian classical and qawwali concerts, and a live podcast series, with posters, dates, venues and artists. Similar to an arts organisation past events page.',
+      concerts, hero=('Concerts', 'Celebrating and preserving our musical heritage, live on stage.'))
 
-<section class="deep" id="sound-exchange"><style>.sx{{display:grid;gap:36px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}}.sx .ep{{background:#3a3535;border-radius:20px;padding:28px}}.sx .ep b{{color:#ff8a8a;font-family:Montserrat,sans-serif}}.sx h3{{color:#fff}}
+# ---------------- The Sound Exchange ----------------
+sxp = f'''<section id="episodes"><style>.sx{{display:grid;gap:36px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}}.sx .ep{{background:var(--deep);color:#f4f0f0;border-radius:20px;padding:28px}}.sx .ep b{{color:#ff8a8a;font-family:Montserrat,sans-serif}}.sx .ep h3{{color:#fff}}.sx .ep p{{color:#ddd6d6}}
 @media(max-width:760px){{.sx{{grid-template-columns:1fr}}}}</style>
-<div class="wrap sx"><div><div style="color:#ff8a8a;font:800 16px Montserrat,sans-serif;margin-bottom:6px">Live podcast</div><h2>The Sound Exchange</h2>
+<div class="wrap sx"><div><div style="color:var(--redk);font:800 16px Montserrat,sans-serif;margin-bottom:6px">Live podcast series</div><h2>Music, rhythm and the artists who shape our sound</h2>
 <p>A live podcast series celebrating music artists and the stories behind their sound. Each episode is recorded in front of an audience, with conversation, live demonstrations, and time afterwards for refreshments and networking.</p>
 <p>More episodes are on the way. Sign up below to hear about the next recording.</p></div>
 <div class="ep"><b>Episode 1 · Saturday 8 November 2025</b><h3 style="margin-top:8px">In conversation with Ustad Sukhvinder Singh Pinky</h3>
 <p>Our first live recording, at Sangat TV Studio in Birmingham, featured the world-renowned tabla virtuoso, with live tabla demonstrations. Hosted by Pawanjit Ubhi.</p></div></div></section>
-{signup('Hear about our next concert', 'Be first to know about new concerts, podcast recordings and tickets.')}'''
-write('concerts.html', 'Concerts', 'Concerts page for a community music hub celebrating musical heritage: a Lata Mangeshkar tribute series, a collaboration with the CBSO Community Board, Indian classical and qawwali concerts, and a live podcast series, with posters, dates, venues and artists. Similar to an arts organisation past events page.',
-      concerts, hero=('Concerts', 'Celebrating and preserving our musical heritage, live on stage.'))
+<section class="band"><div class="wrap"><h2>Get involved</h2><div class="grid">
+<div class="card"><h3>Join the audience</h3><p>Each episode is recorded live, with limited seats in the studio. Sign up to hear about the next recording first.</p><a href="#signup">Get updates</a></div>
+<div class="card"><h3>Suggest a guest</h3><p>Know an artist whose story should be heard? Tell us who you'd like to see in conversation.</p><a href="contact.html?topic=Something%20else">Suggest an artist</a></div>
+<div class="card"><h3>Partner with us</h3><p>Studios, venues and organisations who'd like to host or support an episode, we'd love to hear from you.</p><a href="contact.html">Get in touch</a></div></div></div></section>
+{signup('Hear about the next episode', 'Be first to know about new recordings, guests and tickets.')}'''
+write('sound-exchange.html', 'The Sound Exchange', 'Page for a live music podcast series run by a community music hub, describing the series, its first episode with a tabla virtuoso, and ways to join the audience, suggest a guest or partner, with an email signup.',
+      sxp, hero=('The Sound Exchange', 'A live podcast series celebrating music artists and the stories behind their sound.'))
 
 # ---------------- Melody & Mindfulness ----------------
 MM_FORM = '207194700914886140'
@@ -510,7 +531,7 @@ for slug in ['an-evening-of-indian-classical-music', 'an-evening-of-qawwali-with
     OLD['events-item/' + slug] = {'melody-and-mindfulness': 'melody-and-mindfulness.html', 'bollywood-classics-concert': 'concerts.html#lata',
         'tribute-concert-lata-mangeshkar': 'concerts.html#lata', 'tribute-concert-lata-mangeshkar-leicester': 'concerts.html#lata',
         'the-soul-of-music-rhythm-and-beat': 'concerts.html#cbso', 'an-evening-of-indian-classical-music': 'concerts.html#classical',
-        'an-evening-of-qawwali-with-the-warsi-brothers': 'concerts.html#qawwali', 'podcast-ustad-sukhvinder-singh-pinky': 'concerts.html#sound-exchange'}.get(slug, 'whats-on.html')
+        'an-evening-of-qawwali-with-the-warsi-brothers': 'concerts.html#qawwali', 'podcast-ustad-sukhvinder-singh-pinky': 'sound-exchange.html'}.get(slug, 'whats-on.html')
 for old, new in OLD.items():
     d = OUT / old
     d.mkdir(parents=True, exist_ok=True)
