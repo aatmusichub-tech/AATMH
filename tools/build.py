@@ -291,8 +291,23 @@ mm_team = [
     ('monaa-khurana.jpg', 'Dr Monaa Khurana', 'Meditation instructor', 'A naturopath, mindful meditation teacher and life transformation coach, Dr Monaa leads the award-winning Purple Mind Community Service, which offers accessible mental and emotional support. Her work has been recognised at the House of Commons and by the Consulate General of India, earning the Excellence Award in Mental Health and Best Social Enterprise 2025.'),
     ('jasjit-singh.jpg', 'Jasjit Singh', 'Tabla', 'A British-born, classically trained tabla player from Birmingham, Jasjit studied under Shri Dalbir Singh Rattan and Ustad Sukhvinder Singh "Pinky". He has accompanied world-class musicians, recently performed for the Commonwealth Symphony, and teaches across the West Midlands with StringBeats.'),
 ]
+mm_photos = [
+    ('bhajans-1', 'Vocalist on harmonium with tabla accompaniment on stage'),
+    ('relaxation', 'People lying on mats and cushions, relaxing during the guided meditation'),
+    ('singing-bowl', 'The meditation leader with a singing bowl, guests resting in the foreground'),
+    ('collage', 'Tabla, vocals and meditation: three moments from the evening'),
+    ('meditation', 'The meditation leader guiding the group on stage, surrounded by candles'),
+    ('group', 'Performers, guests and partners together after the session'),
+]
 mm_interests = ['Coming to sessions', 'Performing as an artist', 'Leading yoga, breathwork or mindfulness', 'Volunteering', 'Partnering with us or hosting a session']
-mm = f'''<section><style>.mmnext{{display:grid;grid-template-columns:200px minmax(0,1fr);background:var(--deep);color:#f4f0f0;border-radius:24px;overflow:hidden}}
+mm = f'''<section class="deep mmhero"><style>.mmhero{{padding:56px 0}}.mmhero .wrap{{display:grid;gap:36px;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:center}}
+.mmhero h1{{color:#fff}}.mmhero .lead{{color:#ddd6d6}}.mmhero img{{width:100%;height:auto;border-radius:20px;display:block}}.mmhero .cta{{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}}.mmhero .btn.ghost{{color:#fff}}
+@media(max-width:820px){{.mmhero .wrap{{grid-template-columns:1fr}}}}</style>
+<div class="wrap"><div><h1>Melody &amp; Mindfulness</h1><p class="lead">Live music, yoga, breathing and mindfulness in one relaxed session. Come to join in, or simply come to listen.</p>
+<div class="cta"><a class="btn" href="#mm-signup">Get session updates</a><a class="btn ghost" href="#pilot">See our pilot</a></div></div>
+<img src="img/mm/pilot/room.jpg" alt="The wellbeing space at OMNOM during a Melody and Mindfulness session, guests resting on mats in candlelight" width="810" height="450"></div></section>
+
+<section><style>.mmnext{{display:grid;grid-template-columns:200px minmax(0,1fr);background:var(--deep);color:#f4f0f0;border-radius:24px;overflow:hidden}}
 .mmnext .date{{background:#c8282e;color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:28px;text-align:center;font-family:Montserrat,sans-serif}}
 .mmnext .date b{{font-size:64px;line-height:1}}.mmnext .date span{{font-weight:800;font-size:20px}}.mmnext .body{{padding:36px}}.mmnext h2{{color:#fff}}.mmnext p{{color:#ddd6d6}}
 .mmnext .kicker{{color:#ff8a8a;font-weight:800;font-family:Montserrat,sans-serif;margin-bottom:8px}}.mmnext dl{{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 18px;margin:20px 0}}
@@ -316,6 +331,7 @@ mm = f'''<section><style>.mmnext{{display:grid;grid-template-columns:200px minma
 <div><b>After</b><span><strong>Tea and a chat.</strong> Time to meet people, make new friends and connect.</span></div></div></div></div></div></section>
 
 <section class="band" id="pilot"><style>.pilot{{display:grid;gap:40px;grid-template-columns:minmax(0,300px) minmax(0,1fr);align-items:start}}.pilot img.poster{{width:100%;height:auto;border-radius:16px;display:block}}
+.gal{{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));margin-top:16px}}.gal figure{{margin:0}}.gal img{{width:100%;height:auto;border-radius:14px;display:block}}
 .team{{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));margin-top:48px}}.team .card{{padding:0;overflow:hidden}}.team img{{width:100%;aspect-ratio:1;object-fit:cover;display:block}}.team .card div{{padding:22px}}.team .role{{color:var(--redk);font-weight:700;margin:-4px 0 10px}}.team p{{font-size:16px}}
 @media(max-width:760px){{.pilot{{grid-template-columns:1fr}}.pilot img.poster{{max-width:300px}}}}</style>
 <div class="wrap"><div class="pilot"><img class="poster" src="img/mm/pilot-poster.jpg" alt="Poster for Melody and Mindfulness: Bhajans and Guided Meditation, Thursday 30 April 2026 at OMNOM Birmingham" width="400" height="560" loading="lazy">
@@ -324,7 +340,9 @@ mm = f'''<section><style>.mmnext{{display:grid;grid-template-columns:200px minma
 <p>The evening opened with devotional singing and communal chanting, then moved through a few moments of quiet reflection into a guided meditation focused on breath and mindfulness. It was open to everyone, whatever their experience or background, with yoga mats welcome and chairs for anyone who preferred them. Tickets were £10.</p>
 <p>It was the first step in our commitment to building music into a dedicated health and wellbeing programme, and the response was so positive that we're now making it a regular series, bringing in more artists, yoga and breathwork practitioners as it grows.</p></div></div>
 <h3 style="margin-top:48px">The pilot team</h3>
-<div class="team" style="margin-top:16px">{''.join(f'<div class="card"><img src="img/mm/{img}" alt="{n}" width="420" height="420" loading="lazy"><div><h3>{n}</h3><p class="role">{r}</p><p>{b}</p></div></div>' for img, n, r, b in mm_team)}</div></div></section>
+<div class="team" style="margin-top:16px">{''.join(f'<div class="card"><img src="img/mm/{img}" alt="{n}" width="420" height="420" loading="lazy"><div><h3>{n}</h3><p class="role">{r}</p><p>{b}</p></div></div>' for img, n, r, b in mm_team)}</div>
+<h3 style="margin-top:56px">The evening in pictures</h3>
+<div class="gal">{''.join(f'<figure><img src="img/mm/pilot/{f}.jpg" alt="{a}" width="810" height="450" loading="lazy"></figure>' for f, a in mm_photos)}</div></div></section>
 
 <section><div class="wrap"><h2>Who it's for</h2><p class="lead">Everyone is welcome, whether you want to unwind, perform, share your practice or help out.</p>
 <div class="grid">{''.join(f'<div class="card"><h3>{t}</h3><p>{d}</p></div>' for t, d in mm_who)}</div></div></section>
@@ -348,7 +366,7 @@ fieldset{{border:0;padding:0;margin:0}}legend{{font-weight:700;font-size:15px;ma
 <div class="full"><button class="btn" type="submit">Keep me updated</button></div></div>
 <p class="msg" role="status"></p></form></div></section>'''
 write('melody-and-mindfulness.html', 'Melody & Mindfulness', 'Project page for a community music and wellbeing series that pairs live music with yoga, breathing and mindfulness, with the next session, how sessions work, who they are for, the project aims and an email signup with interest tick boxes. Similar to a community wellbeing programme page.',
-      mm, hero=('Melody &amp; Mindfulness', 'Live music, yoga, breathing and mindfulness in one relaxed session. Come to join in, or simply come to listen.'))
+      mm)
 
 # ---------------- Contact ----------------
 topics = ['Tickets', 'Lessons', 'Workshops or groups', 'Booking a performance', 'Schools and organisations', 'Volunteering', 'Christmas Baskets Appeal', 'Something else']
