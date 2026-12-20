@@ -293,7 +293,7 @@ mm_team = [
 ]
 mm_photos = [
     ('bhajans-1', 'Vocalist on harmonium with tabla accompaniment on stage'),
-    ('relaxation', 'People lying on mats and cushions, relaxing during the guided meditation'),
+    ('room', 'The wellbeing space at OMNOM during the meditation, with guests resting on mats in candlelight'),
     ('singing-bowl', 'The meditation leader with a singing bowl, guests resting in the foreground'),
     ('collage', 'Tabla, vocals and meditation: three moments from the evening'),
     ('meditation', 'The meditation leader guiding the group on stage, surrounded by candles'),
@@ -305,7 +305,7 @@ mm = f'''<section class="deep mmhero"><style>.mmhero{{padding:56px 0}}.mmhero .w
 @media(max-width:820px){{.mmhero .wrap{{grid-template-columns:1fr}}}}</style>
 <div class="wrap"><div><h1>Melody &amp; Mindfulness</h1><p class="lead">Live music, yoga, breathing and mindfulness in one relaxed session. Come to join in, or simply come to listen.</p>
 <div class="cta"><a class="btn" href="#mm-signup">Get session updates</a><a class="btn ghost" href="#pilot">See our pilot</a></div></div>
-<img src="img/mm/pilot/room.jpg" alt="The wellbeing space at OMNOM during a Melody and Mindfulness session, guests resting on mats in candlelight" width="810" height="450"></div></section>
+<img src="img/mm/pilot/relaxation.jpg" alt="Guests lying on mats and cushions, relaxing during a Melody and Mindfulness session" width="810" height="450"></div></section>
 
 <section><style>.mmnext{{display:grid;grid-template-columns:200px minmax(0,1fr);background:var(--deep);color:#f4f0f0;border-radius:24px;overflow:hidden}}
 .mmnext .date{{background:#c8282e;color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:28px;text-align:center;font-family:Montserrat,sans-serif}}
