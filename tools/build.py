@@ -102,7 +102,7 @@ pillars = [
     ('Perform', 'Concerts, showcases and community events that build real stage confidence.'),
 ]
 diff = ['Accessible music education for all ages', 'Community-led and collaborative',
-        'Real performance opportunities', 'Programmes open to every skill level']
+        'Real performance opportunities', 'Diverse, inclusive and welcoming to all skill levels']
 home = f'''<section class="deep hero"><style>
 .hero{{padding:0;overflow:hidden}}.hero .wrap{{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:24px;align-items:center;min-height:540px}}
 .hero h1{{color:#fff}}.hero .lead{{color:#ddd6d6}}.hero .cta{{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}}
@@ -255,19 +255,22 @@ write('community.html', 'Community', "Community page for a music hub covering a 
       community, hero=('Music that gives back', 'Community projects, fundraising and ways to get involved.'))
 
 # ---------------- About ----------------
-team = ['Mrs Pawanjit K Ubhi', 'Mr Harvi Malhi', 'Mr Santha S Ubhi']
+team = [('pawanjit-k-ubhi.jpg', 'Mrs Pawanjit K Ubhi'), ('harvi-malhi.jpg', 'Mr Harvi Malhi'), ('santha-s-ubhi.jpg', 'Mr Santha S Ubhi')]
 about = f'''<section><style>.ab{{display:grid;gap:40px;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr))}}
-.team{{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}}
-.team div{{padding:22px;border-radius:16px;background:var(--band);font:700 18px Montserrat,sans-serif}}
-.team div::before{{content:"";display:block;width:44px;height:44px;border-radius:50%;background:var(--red);margin-bottom:14px}}</style>
+.team{{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}}
+.team figure{{margin:0;border-radius:18px;overflow:hidden;background:var(--band)}}.team img{{width:100%;aspect-ratio:1;object-fit:cover;display:block}}
+.team figcaption{{padding:18px 20px;font:700 19px Montserrat,sans-serif}}
+.quote{{margin:64px 0 0;padding:40px;border-radius:22px;background:var(--deep);color:#fff;font:700 clamp(22px,3vw,30px)/1.3 Montserrat,sans-serif}}.quote::before{{content:"“";display:block;color:var(--red);font-size:64px;line-height:.6;margin-bottom:12px}}</style>
 <div class="wrap ab"><div><h2>Who we are</h2>
 <p class="lead">All About The Music Hub CIC is a non-profit community music initiative based in Birmingham.</p>
 <p>We believe every person should have the chance to experience music, whether by learning an instrument, performing or joining a musical community. The Hub brings together music opportunities, support networks and a creative space for growth.</p>
-<p>Our team brings experience, passion and a shared commitment to making music accessible, engaging and inspiring, because music should be a joyful, inclusive experience for everyone.</p></div>
+</div>
 <div><h2>What makes us different</h2><ul class="card" style="padding-left:2em">{''.join(f'<li>{d}</li>' for d in diff)}</ul></div></div>
-<div class="wrap" style="margin-top:56px"><h2>Our team</h2><div class="team">{''.join(f'<div>{n}</div>' for n in team)}</div></div></section>
+<div class="wrap"><blockquote class="quote">We believe music should be a joyful, inclusive experience for everyone: not just a privilege, but a shared right.</blockquote></div>
+<div class="wrap" style="margin-top:56px"><h2>Meet the team</h2><p class="lead">Our team brings together experience, passion and a shared commitment to making music accessible, engaging and inspiring for all.</p>
+<div class="team" style="margin-top:24px">{''.join(f'<figure><img src="img/team/{img}" alt="{n}" width="420" height="420" loading="lazy"><figcaption>{n}</figcaption></figure>' for img, n in team)}</div></div></section>
 {signup()}'''
-write('about.html', 'About', "About page for a community music hub with its story and values, what makes it different and a row of team member names, plus a signup. Similar to a charity or community interest company about page.",
+write('about.html', 'About', "About page for a community music hub with its story and values, what makes it different a quote, and team member photos, plus a signup. Similar to a charity or community interest company about page.",
       about, hero=('About the Hub', 'Built to connect, inspire and empower through music.'))
 
 # ---------------- Melody & Mindfulness ----------------
